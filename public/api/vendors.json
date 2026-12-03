@@ -1,3 +1,4 @@
+
 [
   {
     "id": "2413081-eaq-restaurant",
@@ -81,10 +82,7 @@
     ]
   },
 
-  {
-    "id": "2411065-kafe-top-global",
-    "name": "Kafe Top Global",
-    "location": "Mahallah Ali, Mahallah Office Park",
+
   {
     "id": "2415805-Kafe-Naz",
     "name": "Kafe Naz",
@@ -93,67 +91,6 @@
     "isOpen": true,
     "menu": [
       {
-        "id": "2411065-m1",
-        "name": "Nasi Lemak",
-        "price": 7.5,
-        "category": "Rice",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2411065-m2",
-        "name": "Ayam Gepuk",
-        "price": 6,
-        "category": "Main Dish",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2411065-m3",
-        "name": "Teh Ais",
-        "price": 2.5,
-        "category": "Drinks",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2411065-m4",
-        "name": "Tiramisu Cake",
-        "price": 8,
-        "category": "Desserts",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2411065-m5",
-        "name": "Cappuccino",
-        "price": 4,
-        "category": "Drinks",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2411065-m6",
-        "name": "Mango Smoothie",
-        "price": 5,
-        "category": "Drinks",
-        "popular": false,
-        "available": true
-      },
-      {
-        "id": "2411065-m7",
-        "name": "Spaghetti Bolognese",
-        "price": 10,
-        "category": "Main Dish",
-        "popular": true,
-        "available": true
-      },
-      {
-        "id": "2411065-m8",
-        "name": "Grilled Salmon",
-        "price": 15,
-        "category": "Main Dish",
-        "popular": false,
         "id": "2415805-F1",
         "name": "Nasi Goreng Kampung",
         "description": "A classic at Kafe Naz",
@@ -225,6 +162,81 @@
         "description": "A classic Malaysian stir-fried noodle dish",
         "price": 6.5,
         "category": "Noodles",
+        "available": true
+      }
+    ]
+  },
+
+
+  {
+    "id": "2411065-kafe-top-global",
+    "name": "Kafe Top Global",
+    "location": "Mahallah Ali, Mahallah Office Park",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2411065-m1",
+        "name": "Nasi Lemak",
+        "price": 7.5,
+        "category": "Rice",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m2",
+        "name": "Ayam Gepuk",
+        "price": 6,
+        "category": "Main Dish",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m3",
+        "name": "Teh Ais",
+        "price": 2.5,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2411065-m4",
+        "name": "Tiramisu Cake",
+        "price": 8,
+        "category": "Desserts",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m5",
+        "name": "Cappuccino",
+        "price": 4,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2411065-m6",
+        "name": "Mango Smoothie",
+        "price": 5,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2411065-m7",
+        "name": "Spaghetti Bolognese",
+        "price": 10,
+        "category": "Main Dish",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m8",
+        "name": "Grilled Salmon",
+        "price": 15,
+        "category": "Main Dish",
+        "popular": false,
         "available": true
       }
     ]

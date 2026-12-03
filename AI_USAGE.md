@@ -1,3 +1,4 @@
+
 # AI Usage Log
 
 ## 2413081 — Setup Lead
@@ -31,7 +32,6 @@
 - **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.
 
 ## 2411065 — Team Member
-## Your Matric Number
 
 ### Group Project Setup (3 December 2026)
 
@@ -39,15 +39,8 @@
 
 - **Tool(s):** Deepseek / Chatgpt
 
-- **What I asked for:**  I asked for guidance to help me ease my understanding of Firebase based on Lab Week 7 & Week 8. It really helped me to do my task for the group project, specifically formatting my `vendors.json` and structuring my feature plan in the `README.md`.
+- **What I asked for:** I asked for guidance to help me ease my understanding of Firebase based on Lab Week 7 & Week 8. It really helped me to do my task for the group project, specifically formatting my `vendors.json` and structuring my feature plan in the `README.md`.
 
 - **What I kept, changed or rejected, and why:** I kept the JSON structure and the README table format the AI provided. I changed the menu item IDs from `my-1`, `my-2` to `2411065-m1`, `2411065-m2` because the project rules require every ID to start with my matric number. I rejected adding extra fields like `description` and `special` to ensure my shop format exactly matched the leader's example.
 
 - **One thing the AI got wrong and how I fixed it:** The AI initially merged both my shop and the leader's shop into one giant code block when I just wanted mine formatted. I fixed it by clarifying my prompt to ask for only my shop's JSON format.
-- **Tool(s):**
-
-- **What I asked for:**
-
-- **What I kept, changed or rejected, and why:**
-
-- **One thing the AI got wrong and how I fixed it:**
