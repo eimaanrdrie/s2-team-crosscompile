@@ -10,6 +10,7 @@ Live: TBD (group Firebase Hosting URL)
 | Matric | Role | Shop | Feature | Branch | Folder |
 |---|---|---|---|---|---|
 | 2413081 | Setup lead | EAQ Restaurant | Surplus Food Share | feature-surplus | src/features/surplus/ |
+| 2415805 | UI/UX Designer | Kafe Naz | Favourites | feature-favourites | src/features/surplus/ |
 
 <!-- Add one row for every remaining group member: matric, role, shop, feature, branch and folder. -->
 
@@ -18,6 +19,8 @@ Live: TBD (group Firebase Hosting URL)
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---|---|---|---|---|
 | Surplus Food Share | Reduces campus food waste by allowing vendors to offer surplus food at discounted prices and students to access affordable meals. | /surplus | surplusOffers collection with shopId, itemName, originalPrice, discountedPrice, quantity, and pickupDeadline | Cache previously loaded surplus food listings, display an offline notice, and require connectivity for reservations and updates. |
+| Favourties | Allows for faster access to a user's preferred vendors and items they particularly like on the menu, prioritising them for the user's own convenience. | /favourites | favourites  collection with vendorName, vendorId, shopId, itemName, originalPrice, quantity | Cache previously saved vendor/items as favourites which would require an internet connection for further modification such as add or remove a favourite. |
+
 
 ## Run it
 
