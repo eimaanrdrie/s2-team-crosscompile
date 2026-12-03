@@ -11,6 +11,7 @@ Live: TBD (group Firebase Hosting URL)
 |---|---|---|---|---|---|
 | 2413081 | Setup lead | EAQ Restaurant | Surplus Food Share | feature-surplus | src/features/surplus/ |
 | 2411065 | Team Member | Kafe Top Global | Easy ordering (OKU) | feature-oku | src/features/oku/ 
+| 2415805 | UI/UX Designer | Kafe Naz | Favourites | feature-favourites | src/features/surplus/ |
 
 <!-- Add one row for every remaining group member: matric, role, shop, feature, branch and folder. -->
 
@@ -20,6 +21,9 @@ Live: TBD (group Firebase Hosting URL)
 |---|---|---|---|---|
 | Surplus Food Share | Reduces campus food waste by allowing vendors to offer surplus food at discounted prices and students to access affordable meals. | /surplus | surplusOffers collection with shopId, itemName, originalPrice, discountedPrice, quantity, and pickupDeadline | Cache previously loaded surplus food listings, display an offline notice, and require connectivity for reservations and updates. |
 | Easy ordering (OKU) | Helps students with visual impairments or mobility issues by providing large text, high contrast, and a one-tap reorder button, making the app accessible for everyone. | `/settings` (for toggles), `/orders` (for one-tap reorder), and updated Menu UI | `users/{uid}/settings` collection storing `largeText` (boolean) and `highContrast` (boolean) preferences | Cache the user's accessibility settings in `localStorage` so the large text and high contrast themes persist even when the user is offline. Cache the past orders to enable the one-tap reorder feature offline. |
+| Favourties | Allows for faster access to a user's preferred vendors and items they particularly like on the menu, prioritising them for the user's own convenience. | /favourites | favourites  collection with vendorName, vendorId, shopId, itemName, originalPrice, quantity | Cache previously saved vendor/items as favourites which would require an internet connection for further modification such as add or remove a favourite. |
+
+
 ## Run it
 
 1. `git clone https://github.com/eimaanrdrie/s2-team-crosscompile.git`
