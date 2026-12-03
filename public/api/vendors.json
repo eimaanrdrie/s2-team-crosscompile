@@ -1,0 +1,83 @@
+[
+  {
+    "id": "2413081-eaq-restaurant",
+    "name": "EAQ Restaurant",
+    "location": "Mahallah EAQ, Block Q",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2413081-eaq-m1",
+        "name": "Nasi Lemak Ayam",
+        "price": 7.5,
+        "category": "Rice",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m2",
+        "name": "Nasi Goreng Kampung",
+        "price": 6.5,
+        "category": "Rice",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m3",
+        "name": "Chicken Rice",
+        "price": 7,
+        "category": "Rice",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m4",
+        "name": "Mee Goreng",
+        "price": 6,
+        "category": "Noodles",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m5",
+        "name": "Kuey Teow Goreng",
+        "price": 6.5,
+        "category": "Noodles",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m6",
+        "name": "Maggi Goreng",
+        "price": 5.5,
+        "category": "Noodles",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m7",
+        "name": "Teh Tarik",
+        "price": 2.5,
+        "category": "Drinks",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m8",
+        "name": "Iced Lemon Tea",
+        "price": 3,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2413081-eaq-m9",
+        "name": "Milo Ais",
+        "price": 3.5,
+        "category": "Drinks",
+        "popular": true,
+        "available": true
+      }
+    ]
+  }
+]
