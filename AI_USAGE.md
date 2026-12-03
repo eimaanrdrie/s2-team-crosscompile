@@ -20,14 +20,16 @@
 - **One thing the AI got wrong and how I fixed it:** During the Firebase setup, the initial ownership instructions assumed that the seeded vendor document already contained an `ownerUid` field. When I inspected the EAQ Restaurant document in Firestore, the field was missing. I added `ownerUid` manually as a string using the UID of my separate vendor account, checked that the account had the `vendor` role, and tested the vendor dashboard after assigning ownership. This helped me understand the relationship between Firebase Authentication UIDs, Firestore user roles and shop ownership.
 
 
-## Your Matric Number 
+## 2411065 — Team Member
 
-### Tittle (Date December 2026)
+### Group Project Setup (3 December 2026)
 
-- **Tool(s):** 
+**Week 9 Entry**
 
-- **What I asked for:** 
+- **Tool(s):** Deepseek / Chatgpt
 
-- **What I kept, changed or rejected, and why:** 
+- **What I asked for:**  I asked for guidance to help me ease my understanding of Firebase based on Lab Week 7 & Week 8. It really helped me to do my task for the group project, specifically formatting my `vendors.json` and structuring my feature plan in the `README.md`.
 
-- **One thing the AI got wrong and how I fixed it:** 
+- **What I kept, changed or rejected, and why:** I kept the JSON structure and the README table format the AI provided. I changed the menu item IDs from `my-1`, `my-2` to `2411065-m1`, `2411065-m2` because the project rules require every ID to start with my matric number. I rejected adding extra fields like `description` and `special` to ensure my shop format exactly matched the leader's example.
+
+- **One thing the AI got wrong and how I fixed it:** The AI initially merged both my shop and the leader's shop into one giant code block when I just wanted mine formatted. I fixed it by clarifying my prompt to ask for only my shop's JSON format.
