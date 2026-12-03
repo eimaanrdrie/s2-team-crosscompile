@@ -1,4 +1,3 @@
-
 # AI Usage Log
 
 ## 2413081 — Setup Lead
@@ -19,15 +18,26 @@
 
 - **One thing the AI got wrong and how I fixed it:** During the Firebase setup, the initial ownership instructions assumed that the seeded vendor document already contained an `ownerUid` field. When I inspected the EAQ Restaurant document in Firestore, the field was missing. I added `ownerUid` manually as a string using the UID of my separate vendor account, checked that the account had the `vendor` role, and tested the vendor dashboard after assigning ownership. This helped me understand the relationship between Firebase Authentication UIDs, Firestore user roles and shop ownership.
 
+## 2415805
 
-## Your Matric Number 
+### Group Project Setup (3 December 2026)
+
+- **Tool(s):** Gemini
+
+- **What I asked for:** I asked AI to assist me in writing the the table format written in README.md file. It assures me that I did everything almost correct, except for a couple of lines that needed to be removed.
+
+- **What I kept, changed or rejected, and why:** I kept the change it suggested in order to assure the table displays correctly whenever a user visits our github repo.
+
+- **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.
+
+## Your Matric Number
 
 ### Tittle (Date December 2026)
 
-- **Tool(s):** 
+- **Tool(s):**
 
-- **What I asked for:** 
+- **What I asked for:**
 
-- **What I kept, changed or rejected, and why:** 
+- **What I kept, changed or rejected, and why:**
 
-- **One thing the AI got wrong and how I fixed it:** 
+- **One thing the AI got wrong and how I fixed it:**
