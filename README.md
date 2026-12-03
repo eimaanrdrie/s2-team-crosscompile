@@ -1,4 +1,5 @@
-# s2-team-CrossCompile · Section 2 · Group 09
+
+# s2-team-crosscompile · Section 2 · Group 09
 
 CampusEats for IIUM: one app, every member's shop.
 
@@ -8,7 +9,7 @@ Live: TBD (group Firebase Hosting URL)
 
 | Matric | Role | Shop | Feature | Branch | Folder |
 |---|---|---|---|---|---|
-| 2413081 | Setup lead | EAQ Restaurant | TBD | TBD | TBD |
+| 2413081 | Setup lead | EAQ Restaurant | Surplus Food Share | feature-surplus | src/features/surplus/ |
 
 <!-- Add one row for every remaining group member: matric, role, shop, feature, branch and folder. -->
 
@@ -16,12 +17,12 @@ Live: TBD (group Firebase Hosting URL)
 
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---|---|---|---|---|
-| TBD | TBD | TBD | TBD | TBD |
+| Surplus Food Share | Reduces campus food waste by allowing vendors to offer surplus food at discounted prices and students to access affordable meals. | /surplus | surplusOffers collection with shopId, itemName, originalPrice, discountedPrice, quantity, and pickupDeadline | Cache previously loaded surplus food listings, display an offline notice, and require connectivity for reservations and updates. |
 
 ## Run it
 
-1. `git clone https://github.com/eimaanrdrie/s2-team-CrossCompile.git`
-2. `cd s2-team-CrossCompile`
+1. `git clone https://github.com/eimaanrdrie/s2-team-crosscompile.git`
+2. `cd s2-team-crosscompile`
 3. `npm install`
 4. Create `.env.local` with the `VITE_FIREBASE_*` configuration from the group chat. Never commit this file to GitHub.
 5. `npm run dev`
@@ -36,9 +37,23 @@ Live: TBD (group Firebase Hosting URL)
 
 ## Tech
 
-React 19 + Vite · React Router · Context API · Firebase Auth, Firestore, Hosting · vite-plugin-pwa (Workbox)
+React 19 + Vite · React Router · Context API · Firebase Auth · Cloud Firestore · Firebase Hosting
 
-Base application: official CampusEats Week 5 starter (Route B). Firestore, Hosting and PWA functionality will be integrated as part of the group project.
+Planned: vite-plugin-pwa (Workbox) for PWA installation and offline functionality.
+
+Base application: official CampusEats Week 5 starter (Route B), extended with Week 6 and Week 7 shared infrastructure.
+
+Shared infrastructure includes:
+
+- Firebase Authentication with Email/Password and Google sign-in.
+- Cloud Firestore integration for vendors, menus and orders.
+- Real-time Firestore subscriptions.
+- Student, vendor and admin roles.
+- Role-based route protection.
+- Vendor dashboard and shop management.
+- Administrator-only shop seeding.
+- Firestore Security Rules with the shared `shopOwner(shopId)` helper.
+- Multi-vendor shop ownership.
 
 ## Releases
 
