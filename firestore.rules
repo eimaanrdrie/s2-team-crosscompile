@@ -1,0 +1,186 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isStudent() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'student';
+    }
+
+    function isVendor() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'vendor';
+    }
+
+    function shopOwner(shopId) {
+      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+    }
+
+    function ownsShop(shopId) {
+      return isVendor()
+        && exists(/databases/$(database)/documents/vendors/$(shopId))
+        && shopOwner(shopId) == request.auth.uid;
+    }
+
+    function nextStatusIsValid() {
+      return (
+          resource.data.status == 'Received'
+          && request.resource.data.status == 'Preparing'
+        ) || (
+          resource.data.status == 'Preparing'
+          && request.resource.data.status == 'Ready'
+        ) || (
+          resource.data.status == 'Ready'
+          && request.resource.data.status == 'Collected'
+        );
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn()
+        && (request.auth.uid == uid || isAdmin());
+
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'email', 'role', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.role == 'student'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if (
+          signedIn()
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          && request.resource.data.name is string
+        ) || (
+          isAdmin()
+          && resource.data.role == 'student'
+          && request.resource.data.role == 'vendor'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
+        );
+
+      allow delete: if false;
+    }
+
+    match /vendors/{vendorId} {
+      allow read: if resource.data.approved == true
+        || isAdmin()
+        || (signedIn() && resource.data.get('ownerUid', null) == request.auth.uid);
+
+      allow create: if isAdmin()
+        || (
+          isStudent()
+          && request.resource.data.keys().hasOnly([
+            'name', 'location', 'openHours', 'isOpen',
+            'approved', 'ownerUid', 'createdAt'
+          ])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.location is string
+          && request.resource.data.location.size() > 0
+          && request.resource.data.openHours is string
+          && request.resource.data.openHours.size() > 0
+          && request.resource.data.ownerUid == request.auth.uid
+          && request.resource.data.approved == false
+          && request.resource.data.isOpen == false
+          && request.resource.data.createdAt == request.time
+        );
+
+      allow update: if isAdmin()
+        || (
+          ownsShop(vendorId)
+          && resource.data.approved == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isOpen'])
+          && request.resource.data.isOpen is bool
+        );
+
+      allow delete: if isAdmin();
+
+      match /menu/{itemId} {
+        allow read: if true;
+
+        allow create: if isAdmin()
+          || (
+            ownsShop(vendorId)
+            && get(/databases/$(database)/documents/vendors/$(vendorId)).data.approved == true
+            && request.resource.data.keys().hasOnly([
+              'name', 'description', 'price', 'category', 'available', 'photoUrl'
+            ])
+            && request.resource.data.keys().hasAll([
+              'name', 'description', 'price', 'category', 'available', 'photoUrl'
+            ])
+            && request.resource.data.name is string
+            && request.resource.data.name.size() > 0
+            && request.resource.data.description is string
+            && request.resource.data.price is number
+            && request.resource.data.price > 0
+            && request.resource.data.category is string
+            && request.resource.data.available == true
+            && request.resource.data.photoUrl is string
+            && (
+              request.resource.data.photoUrl == ''
+              || request.resource.data.photoUrl.matches('https://.+')
+            )
+          );
+
+        allow update: if isAdmin()
+          || (
+            ownsShop(vendorId)
+            && get(/databases/$(database)/documents/vendors/$(vendorId)).data.approved == true
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['available'])
+            && request.resource.data.available is bool
+          );
+
+        allow delete: if isAdmin()
+          || (
+            ownsShop(vendorId)
+            && get(/databases/$(database)/documents/vendors/$(vendorId)).data.approved == true
+          );
+      }
+    }
+
+    match /orders/{orderId} {
+      allow read: if signedIn()
+        && (
+          resource.data.studentUid == request.auth.uid
+          || isAdmin()
+          || ownsShop(resource.data.vendorId)
+        );
+
+      allow create: if signedIn()
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.status == 'Received';
+
+      allow update: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.studentUid == request.auth.uid
+          && resource.data.status == 'Received'
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['pickupTime'])
+        )
+        || (
+          ownsShop(resource.data.vendorId)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status'])
+          && nextStatusIsValid()
+        );
+
+      allow delete: if signedIn()
+        && resource.data.studentUid == request.auth.uid
+        && resource.data.status == 'Received';
+    }
+  }
+}

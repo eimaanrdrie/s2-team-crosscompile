@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "s2-team-crosscompile"
+  },
+  "targets": {},
+  "etags": {}
+}
