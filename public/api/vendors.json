@@ -240,5 +240,87 @@
         "available": true
       }
     ]
+  },
+
+  {
+    "id": "2412663-faiz-cafe",
+    "name": "FAIZ CAFE",
+    "location": "Mahallah Bilal, Block A",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2412663-faiz-01",
+        "name": "Nasi Kerabu Ayam Percik",
+        "description": "Blue herb rice with grilled chicken, fresh vegetables and percik sauce",
+        "price": 9.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-02",
+        "name": "Nasi Daging Salai Masak Lemak",
+        "description": "Rice with smoked beef in a creamy turmeric and chilli gravy",
+        "price": 11,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-03",
+        "name": "Nasi Goreng Kampung",
+        "description": "Spicy fried rice with anchovies, long beans and a fried egg",
+        "price": 7.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-04",
+        "name": "Mee Kari Ayam",
+        "description": "Yellow noodles with chicken, tofu and vegetables in curry broth",
+        "price": 8,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-05",
+        "name": "Char Kuey Teow Kerang",
+        "description": "Wok-fried flat noodles with cockles, egg and bean sprouts",
+        "price": 8.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-06",
+        "name": "Bihun Sup Utara",
+        "description": "Rice vermicelli in a clear beef broth with herbs and lime",
+        "price": 7,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-07",
+        "name": "Teh Ais Limau",
+        "description": "Iced tea with fresh lime",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-08",
+        "name": "Sirap Selasih",
+        "description": "Chilled rose syrup drink with basil seeds",
+        "price": 2.8,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2412663-faiz-09",
+        "name": "Kopi O Ais",
+        "description": "Iced black coffee",
+        "price": 2.2,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
   }
 ]

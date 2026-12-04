@@ -1,4 +1,3 @@
-
 # AI Usage Log
 
 ## 2413081 — Setup Lead
@@ -44,3 +43,15 @@
 - **What I kept, changed or rejected, and why:** I kept the JSON structure and the README table format the AI provided. I changed the menu item IDs from `my-1`, `my-2` to `2411065-m1`, `2411065-m2` because the project rules require every ID to start with my matric number. I rejected adding extra fields like `description` and `special` to ensure my shop format exactly matched the leader's example.
 
 - **One thing the AI got wrong and how I fixed it:** The AI initially merged both my shop and the leader's shop into one giant code block when I just wanted mine formatted. I fixed it by clarifying my prompt to ask for only my shop's JSON format.
+
+## 2412663 — Team Member
+
+### Week 9 — Group Project Setup (4 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I used AI to help me understand the setup instructions, check the format of my shop entry in `vendors.json` and structure my feature plan in the README.
+
+- **What I kept, changed or rejected, and why:** I kept the suggested format so my entries match the other members' entries. I used my own shop data from my individual project and made sure all IDs start with my matric number.
+
+- **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
