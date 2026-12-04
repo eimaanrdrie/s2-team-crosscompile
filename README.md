@@ -3,7 +3,7 @@
 
 CampusEats for IIUM: one app, every member's shop.
 
-Live: TBD (group Firebase Hosting URL)
+Live: https://s2-team-crosscompile.web.app
 
 ## Members
 
