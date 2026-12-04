@@ -81,8 +81,6 @@
       }
     ]
   },
-
-
   {
     "id": "2415805-Kafe-Naz",
     "name": "Kafe Naz",
@@ -166,8 +164,6 @@
       }
     ]
   },
-
-
   {
     "id": "2411065-kafe-top-global",
     "name": "Kafe Top Global",
@@ -241,7 +237,6 @@
       }
     ]
   },
-
   {
     "id": "2412663-faiz-cafe",
     "name": "FAIZ CAFE",
@@ -318,6 +313,79 @@
         "name": "Kopi O Ais",
         "description": "Iced black coffee",
         "price": 2.2,
+        "category": "Drinks",
+        "available": true
+      }
+    ]
+  },
+  {
+    "id": "2414357-firas-maju-corner",
+    "name": "Firas Maju Corner",
+    "location": "Mahallah Salahuddin, Block E",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2414357-firas-maju-corner-1",
+        "name": "Nasi Goreng Pattaya",
+        "description": "Fried rice wrapped in a thin omelette, served with vegetables and chilli sauce",
+        "price": 6,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-2",
+        "name": "Maggi Kerabu",
+        "description": "Spicy and tangy Maggi noodles mixed with fresh herbs, vegetables, lime juice and chilli",
+        "price": 6.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-3",
+        "name": "Nasi Ayam Buttermilk",
+        "description": "Steamed rice served with crispy chicken coated in creamy buttermilk sauce with curry leaves",
+        "price": 7,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-4",
+        "name": "Nasi Goreng Seafood",
+        "description": "Spicy fried rice cooked with prawns, squid, vegetables and aromatic spices",
+        "price": 8,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-5",
+        "name": "Nasi Kerabu Lemak Bakar",
+        "description": "Traditional blue herb rice served with grilled chicken, fresh herbs, vegetables and rich coconut gravy",
+        "price": 8.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-6",
+        "name": "Coconut Shake",
+        "description": "Refreshing blended coconut drink made with coconut water, coconut flesh, milk and ice cream",
+        "price": 4,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-7",
+        "name": "Orange Juice",
+        "description": "Refreshing orange juice served chilled with ice",
+        "price": 2,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-8",
+        "name": "Sirap Bandung Laici",
+        "description": "Sweet rose syrup mixed with milk, served with lychee fruits and ice",
+        "price": 3.5,
         "category": "Drinks",
         "available": true
       }
