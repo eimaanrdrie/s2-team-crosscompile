@@ -1,3 +1,4 @@
+
 [
   {
     "id": "2413081-eaq-restaurant",
@@ -76,6 +77,239 @@
         "price": 3.5,
         "category": "Drinks",
         "popular": true,
+        "available": true
+      }
+    ]
+  },
+
+
+  {
+    "id": "2415805-Kafe-Naz",
+    "name": "Kafe Naz",
+    "location": "Mahallah Siddiq, Block C",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2415805-F1",
+        "name": "Nasi Goreng Kampung",
+        "description": "A classic at Kafe Naz",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2415805-F2S",
+        "name": "Naz's Nasi Ayam Special",
+        "description": "A special to die for",
+        "price": 8.5,
+        "category": "Rice",
+        "popular": true,
+        "special": true,
+        "available": true
+      },
+      {
+        "id": "2415805-F3",
+        "name": "Nasi Goreng Pattaya",
+        "description": "Special sauce on the side",
+        "price": 7,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2415805-D1",
+        "name": "Ice Lemon Tea",
+        "description": "Refreshing lemon tea with ice",
+        "price": 2,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415805-D2",
+        "name": "Rootbeer Float",
+        "description": "Like A&W",
+        "price": 3.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415805-D3",
+        "name": "Iced Coffee",
+        "description": "Cold coffee with ice",
+        "price": 2,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2415805-M1",
+        "name": "Mee Tarik",
+        "description": "A traditional Malaysian milk noodle soup",
+        "price": 6.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2415805-M2",
+        "name": "Mee Goreng Mamak",
+        "description": "A popular Malaysian fried noodle dish",
+        "price": 6,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2415805-M3",
+        "name": "Kuey Teow Goreng",
+        "description": "A classic Malaysian stir-fried noodle dish",
+        "price": 6.5,
+        "category": "Noodles",
+        "available": true
+      }
+    ]
+  },
+
+
+  {
+    "id": "2411065-kafe-top-global",
+    "name": "Kafe Top Global",
+    "location": "Mahallah Ali, Mahallah Office Park",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2411065-m1",
+        "name": "Nasi Lemak",
+        "price": 7.5,
+        "category": "Rice",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m2",
+        "name": "Ayam Gepuk",
+        "price": 6,
+        "category": "Main Dish",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m3",
+        "name": "Teh Ais",
+        "price": 2.5,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2411065-m4",
+        "name": "Tiramisu Cake",
+        "price": 8,
+        "category": "Desserts",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m5",
+        "name": "Cappuccino",
+        "price": 4,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2411065-m6",
+        "name": "Mango Smoothie",
+        "price": 5,
+        "category": "Drinks",
+        "popular": false,
+        "available": true
+      },
+      {
+        "id": "2411065-m7",
+        "name": "Spaghetti Bolognese",
+        "price": 10,
+        "category": "Main Dish",
+        "popular": true,
+        "available": true
+      },
+      {
+        "id": "2411065-m8",
+        "name": "Grilled Salmon",
+        "price": 15,
+        "category": "Main Dish",
+        "popular": false,
+        "available": true
+      }    
+    ]
+  },
+  {
+    "id": "2414357-firas-maju-corner",
+    "name": "Firas Maju Corner",
+    "location": "Mahallah Salahuddin, Block E",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2414357-firas-maju-corner-1",
+        "name": "Nasi Goreng Pattaya",
+        "description": "Fried rice wrapped in a thin omelette, served with vegetables and chilli sauce",
+        "price": 6,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-2",
+        "name": "Maggi Kerabu",
+        "description": "Spicy and tangy Maggi noodles mixed with fresh herbs, vegetables, lime juice and chilli",
+        "price": 6.5,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-3",
+        "name": "Nasi Ayam Buttermilk",
+        "description": "Steamed rice served with crispy chicken coated in creamy buttermilk sauce with curry leaves",
+        "price": 7,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-4",
+        "name": "Nasi Goreng Seafood",
+        "description": "Spicy fried rice cooked with prawns, squid, vegetables and aromatic spices",
+        "price": 8,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-5",
+        "name": "Nasi Kerabu Lemak Bakar",
+        "description": "Traditional blue herb rice served with grilled chicken, fresh herbs, vegetables and rich coconut gravy",
+        "price": 8.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-6",
+        "name": "Coconut Shake",
+        "description": "Refreshing blended coconut drink made with coconut water, coconut flesh, milk and ice cream",
+        "price": 4,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-7",
+        "name": "Orange Juice",
+        "description": "Refreshing orange juice served chilled with ice",
+        "price": 2,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2414357-firas-maju-corner-8",
+        "name": "Sirap Bandung Laici",
+        "description": "Sweet rose syrup mixed with milk, served with lychee fruits and ice",
+        "price": 3.5,
+        "category": "Drinks",
         "available": true
       }
     ]

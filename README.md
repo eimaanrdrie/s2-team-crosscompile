@@ -10,6 +10,7 @@ Live: TBD (group Firebase Hosting URL)
 | Matric | Role | Shop | Feature | Branch | Folder |
 |---|---|---|---|---|---|
 | 2413081 | Setup lead | EAQ Restaurant | Surplus Food Share | feature-surplus | src/features/surplus/ |
+| 2414357 | Shop owner / Feature developer | Firas Maju Corner | Order Chat | shop-2414357 | src/features/order-chat/ |
 
 <!-- Add one row for every remaining group member: matric, role, shop, feature, branch and folder. -->
 
@@ -18,6 +19,7 @@ Live: TBD (group Firebase Hosting URL)
 | Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
 |---|---|---|---|---|
 | Surplus Food Share | Reduces campus food waste by allowing vendors to offer surplus food at discounted prices and students to access affordable meals. | /surplus | surplusOffers collection with shopId, itemName, originalPrice, discountedPrice, quantity, and pickupDeadline | Cache previously loaded surplus food listings, display an offline notice, and require connectivity for reservations and updates. |
+| Order Chat | Allows students and vendors to communicate about a specific order, making it easier to clarify order changes, collection times and order status. | /orders/:orderId/chat (proposed) | orders/{orderId}/messages subcollection | Cache previously loaded messages and keep unsent messages pending locally. Send pending messages when the internet connection returns. |
 
 ## Run it
 
