@@ -36,7 +36,6 @@ function App() {
 
               <Route element={<RoleRoute roles={["student"]} />}>
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
-                <Route path="become-vendor" element={<BecomeVendorPage />} />
                 <Route path="favourites" element={<FavouritesPage />} />
               </Route>
 
