@@ -18,6 +18,13 @@
 
 - **One thing the AI got wrong and how I fixed it:** During the Firebase setup, the initial ownership instructions assumed that the seeded vendor document already contained an `ownerUid` field. When I inspected the EAQ Restaurant document in Firestore, the field was missing. I added `ownerUid` manually as a string using the UID of my separate vendor account, checked that the account had the `vendor` role, and tested the vendor dashboard after assigning ownership. This helped me understand the relationship between Firebase Authentication UIDs, Firestore user roles and shop ownership.
 
+### v1.0 — Surplus Food Share (14 December 2026)
+
+- **AI tool used:** ChatGPT.
+- **What I asked for:** Assistance in implementing Surplus Food Share using the existing React and Firebase architecture. This included the student interface, vendor management interface, Firestore data model, reservation transactions, security rules and testing procedures.
+- **What I kept, changed or rejected, and why:** I retained the existing application architecture, authentication, vendor dashboard and visual design. I used the AI-generated implementation with a pending reservation workflow that reduces available stock upon vendor confirmation. Offline functionality was deferred to v1.1.
+- **How I verified the result:** I installed the implementation locally, completed the production build and manually tested offer creation, student reservations, vendor confirmation, stock reduction, rejection and cross-shop functionality using the shared Firebase project. I also performed allowed and denied Rules Playground tests. The vendor ownership simulation initially returned an execution error, while the student ownership, unauthenticated access and cross-shop denial tests produced the expected results.
+
 <<<<<<< HEAD
 ## 2414357 — Team Member
 

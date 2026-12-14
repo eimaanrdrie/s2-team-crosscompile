@@ -151,6 +151,85 @@ service cloud.firestore {
       }
     }
 
+    // Feature: Surplus Food Share; owner 2413081
+    match /surplusOffers/{offerId} {
+      function approvedShop(shopId) {
+        return exists(/databases/$(database)/documents/vendors/$(shopId))
+          && get(/databases/$(database)/documents/vendors/$(shopId)).data.approved == true;
+      }
+      function validOffer(d) {
+        return d.keys().hasAll(['shopId', 'itemName', 'originalPrice', 'discountedPrice', 'quantity', 'pickupDeadline', 'active', 'lastConfirmedUid', 'createdAt'])
+          && d.keys().hasOnly(['shopId', 'itemName', 'originalPrice', 'discountedPrice', 'quantity', 'pickupDeadline', 'active', 'lastConfirmedUid', 'createdAt'])
+          && d.shopId is string && d.itemName is string
+          && d.itemName.size() > 0 && d.itemName.size() <= 100
+          && d.originalPrice is number && d.discountedPrice is number
+          && d.discountedPrice > 0 && d.originalPrice > d.discountedPrice && d.originalPrice <= 10000
+          && d.quantity is int && d.quantity >= 0 && d.quantity <= 1000
+          && d.pickupDeadline is timestamp && d.active is bool
+          && d.lastConfirmedUid is string && d.createdAt is timestamp;
+      }
+      function confirmationStockChange() {
+        let uid = request.resource.data.lastConfirmedUid;
+        let p = /databases/$(database)/documents/surplusOffers/$(offerId)/reservations/$(uid);
+        return uid.size() > 0 && exists(p)
+          && get(p).data.status == 'pending'
+          && getAfter(p).data.status == 'confirmed'
+          && get(p).data.shopId == resource.data.shopId
+          && resource.data.active == true && resource.data.pickupDeadline > request.time
+          && request.resource.data.quantity == resource.data.quantity - get(p).data.quantity
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['quantity', 'lastConfirmedUid']);
+      }
+      allow read: if signedIn();
+      allow create: if validOffer(request.resource.data)
+        && ownsShop(request.resource.data.shopId) && approvedShop(request.resource.data.shopId)
+        && request.resource.data.quantity > 0 && request.resource.data.active == true
+        && request.resource.data.lastConfirmedUid == ''
+        && request.resource.data.pickupDeadline > request.time
+        && request.resource.data.createdAt == request.time;
+      allow update: if ownsShop(resource.data.shopId) && approvedShop(resource.data.shopId)
+        && validOffer(request.resource.data)
+        && request.resource.data.shopId == resource.data.shopId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && ((resource.data.active == true
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['itemName', 'originalPrice', 'discountedPrice', 'quantity', 'pickupDeadline'])
+            && request.resource.data.pickupDeadline > request.time)
+          || (resource.data.active == true && request.resource.data.active == false
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['active']))
+          || confirmationStockChange());
+      allow delete: if false;
+
+      match /reservations/{studentUid} {
+        function parentOffer() {
+          return get(/databases/$(database)/documents/surplusOffers/$(offerId)).data;
+        }
+        function confirmedStock() {
+          let after = getAfter(/databases/$(database)/documents/surplusOffers/$(offerId)).data;
+          return parentOffer().active == true && parentOffer().pickupDeadline > request.time
+            && after.lastConfirmedUid == studentUid
+            && after.quantity == parentOffer().quantity - resource.data.quantity
+            && after.quantity >= 0;
+        }
+        allow read: if signedIn() && (request.auth.uid == studentUid || ownsShop(parentOffer().shopId));
+        allow create: if isStudent() && request.auth.uid == studentUid
+          && request.resource.data.keys().hasAll(['shopId', 'studentUid', 'quantity', 'unitPrice', 'status', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['shopId', 'studentUid', 'quantity', 'unitPrice', 'status', 'createdAt'])
+          && request.resource.data.studentUid == studentUid
+          && request.resource.data.shopId == parentOffer().shopId
+          && approvedShop(parentOffer().shopId)
+          && parentOffer().active == true && parentOffer().pickupDeadline > request.time
+          && request.resource.data.quantity is int && request.resource.data.quantity >= 1
+          && request.resource.data.quantity <= 10 && request.resource.data.quantity <= parentOffer().quantity
+          && request.resource.data.unitPrice == parentOffer().discountedPrice
+          && request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time;
+        allow update: if ownsShop(parentOffer().shopId) && approvedShop(parentOffer().shopId)
+          && resource.data.status == 'pending'
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && (request.resource.data.status == 'rejected'
+            || (request.resource.data.status == 'confirmed' && confirmedStock()));
+        allow delete: if false;
+      }
+    }
+
     match /orders/{orderId} {
       allow read: if signedIn()
         && (

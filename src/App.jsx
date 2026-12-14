@@ -15,6 +15,7 @@ import AdminPage from './pages/AdminPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import SurplusPage from './features/surplus/SurplusPage.jsx'
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="surplus" element={<SurplusPage />} />
               </Route>
 
               <Route element={<RoleRoute roles={['student']} />}>
