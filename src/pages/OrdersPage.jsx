@@ -3,6 +3,7 @@ import { useMyOrders } from '../hooks/useMyOrders.js'
 import { Loading } from '../components/Status.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import OrderStatus from '../components/OrderStatus.jsx'
+import RatingForm from '../features/ratings/RatingForm.jsx' 
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
@@ -47,6 +48,7 @@ function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+            {order.status === 'Collected' && <RatingForm order={order} />}
           </li>
         ))}
       </ul>

@@ -55,3 +55,13 @@
 - **What I kept, changed or rejected, and why:** I kept the suggested format so my entries match the other members' entries. I used my own shop data from my individual project and made sure all IDs start with my matric number.
 
 - **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
+
+### Week 10 — Ratings and Reviews (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I asked Claude to guide me step by step in building Ratings and Reviews in `src/features/ratings/`, including the security rules.
+
+- **What I kept, changed or rejected, and why:** I kept the design where the review ID is the order ID, so each order has only one review.
+
+- **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
