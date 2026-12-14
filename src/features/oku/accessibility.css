@@ -1,0 +1,29 @@
+/* Feature: Easy Ordering (OKU) */
+/* Owner: 2411065 */
+
+/* Bila class ni aktif kat body, semua text jadi besar */
+body.oku-large-text {
+  font-size: 1.25rem !important;
+}
+
+body.oku-large-text h1 { font-size: 2.5rem !important; }
+body.oku-large-text h2 { font-size: 2rem !important; }
+body.oku-large-text h3 { font-size: 1.75rem !important; }
+body.oku-large-text p, 
+body.oku-large-text span, 
+body.oku-large-text button,
+body.oku-large-text a { 
+  font-size: 1.25rem !important; 
+}
+
+/* Bila class high contrast aktif */
+body.oku-high-contrast {
+  background-color: #000000 !important;
+  color: #ffff00 !important; /* Kuning terang atas hitam */
+}
+
+body.oku-high-contrast a,
+body.oku-high-contrast button {
+  color: #00ffff !important; /* Cyan untuk butang/link */
+  border: 2px solid #ffff00 !important;
+}

@@ -15,6 +15,8 @@ import AdminPage from './pages/AdminPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import AccessibilityPage from "./features/oku/AccessibilityPage";
+import "./features/oku/accessibility.css";
 
 function App() {
   return (
@@ -47,6 +49,8 @@ function App() {
                   <Route path="seed" element={<SeedPage />} />
                 )}
               </Route>
+
+              <Route path="settings" element={<AccessibilityPage />} />
 
               <Route path="*" element={<NotFoundPage />} />
             </Route>

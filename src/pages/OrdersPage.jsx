@@ -3,9 +3,21 @@ import { useMyOrders } from '../hooks/useMyOrders.js'
 import { Loading } from '../components/Status.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import OrderStatus from '../components/OrderStatus.jsx'
+import { useCart } from "../hooks/useCart";
+import { useAuth } from "../hooks/useAuth";
+import { db } from "../firebase"; // Kalau nak check latest menu
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
+  const { addToCart } = useCart(); 
+  const handleReorder = (order) => {
+    if (order.items && order.items.length > 0) {
+      order.items.forEach(item => {
+          addToCart(item, item.qty); 
+      });
+      alert("All available items added back to your cart!");
+      }
+  };
 
   if (loading) return <Loading />
 
@@ -47,6 +59,16 @@ function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+                        {order.status === 'Collected' && (
+              <button 
+                type="button"
+                onClick={() => handleReorder(order)}
+                className="btn btn-primary" // Guna class yang sama macam butang kawan awak
+                style={{ marginTop: '10px' }}
+              >
+                🔄 One-Tap Reorder
+              </button>
+            )}
           </li>
         ))}
       </ul>
