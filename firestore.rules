@@ -261,5 +261,60 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+
+    // Feature: Favourites · owner 2415805
+    // Personal data: only the signed-in student who owns a favourite can read,
+    // create or delete it. No updates, so studentUid/shopId/type can never change.
+    function favouriteKeys() {
+      return ['studentUid', 'type', 'shopId', 'vendorName', 'itemId',
+              'itemName', 'originalPrice', 'quantity', 'createdAt'];
+    }
+
+    function validShopFavourite(data) {
+      return data.type == 'shop'
+        && data.itemId == null
+        && data.itemName == null
+        && data.originalPrice == null;
+    }
+
+    function validItemFavourite(data) {
+      return data.type == 'item'
+        && data.itemId is string
+        && data.itemId.size() > 0
+        && exists(/databases/$(database)/documents/vendors/$(data.shopId)/menu/$(data.itemId))
+        && data.itemName is string
+        && data.itemName.size() > 0
+        && data.itemName.size() <= 100
+        && data.originalPrice is number
+        && data.originalPrice > 0;
+    }
+
+    match /favourites/{favouriteId} {
+      allow read: if isStudent()
+        && resource.data.studentUid == request.auth.uid;
+
+      allow create: if isStudent()
+        && request.resource.data.keys().hasOnly(favouriteKeys())
+        && request.resource.data.keys().hasAll(favouriteKeys())
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.shopId is string
+        && exists(/databases/$(database)/documents/vendors/$(request.resource.data.shopId))
+        && get(/databases/$(database)/documents/vendors/$(request.resource.data.shopId)).data.approved == true
+        && request.resource.data.vendorName is string
+        && request.resource.data.vendorName.size() <= 100
+        && (validShopFavourite(request.resource.data)
+            || validItemFavourite(request.resource.data))
+        && favouriteId == request.auth.uid + '__' + request.resource.data.shopId + '__'
+             + (request.resource.data.type == 'shop' ? 'shop' : request.resource.data.itemId)
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 1
+        && request.resource.data.quantity <= 20
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isStudent()
+        && resource.data.studentUid == request.auth.uid;
+    }
   }
 }
