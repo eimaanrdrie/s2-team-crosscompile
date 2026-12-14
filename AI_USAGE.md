@@ -69,3 +69,15 @@
 - **What I kept, changed or rejected, and why:** I kept the suggested format so my entries match the other members' entries. I used my own shop data from my individual project and made sure all IDs start with my matric number.
 
 - **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
+
+## 2415805 - Team Member
+
+### ### Favourites feature (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** files and structure suggestion of my feature and checking my rules placement.
+
+- **What I kept, changed or rejected, and why:** Edited the suggested file structure so that my feature doesn't use too many files.
+
+- **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.

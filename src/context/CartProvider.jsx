@@ -11,7 +11,7 @@ export function CartProvider({ children }) {
       if (existing) {
         return prev.map((line) =>
           line.item.id === item.id
-            ? { ...line, qty: line.qty + 1 }
+            ? { ...line, item, qty: line.qty + 1 }
             : line,
         )
       }
