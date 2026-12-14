@@ -3,6 +3,7 @@ import { useMyOrders } from '../hooks/useMyOrders.js'
 import { Loading } from '../components/Status.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import OrderStatus from '../components/OrderStatus.jsx'
+import ChatButton from '../features/order-chat/ChatButton.jsx' // Order Chat · 2414357
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
@@ -47,6 +48,9 @@ function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+            {order.status !== 'Collected' && (
+              <ChatButton orderId={order.id} label="Chat with Vendor" />
+            )}
           </li>
         ))}
       </ul>

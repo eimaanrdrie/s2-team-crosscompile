@@ -13,6 +13,7 @@ import { db } from '../firebase.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { subscribeToMyVendors } from '../services/vendors.js'
 import { Loading } from '../components/Status.jsx'
+import ChatButton from '../features/order-chat/ChatButton.jsx' // Order Chat · 2414357
 
 const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
@@ -96,6 +97,7 @@ function ShopOrders({ vendorId }) {
                   {order.items.map((item) => `${item.qty}× ${item.name}`).join(', ')}
                 </p>
                 <p>Status: {order.status}</p>
+                <ChatButton orderId={order.id} label="Chat with Student" />
               </div>
               {nextStatus && (
                 <button

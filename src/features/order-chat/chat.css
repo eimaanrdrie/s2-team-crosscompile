@@ -1,0 +1,15 @@
+/* Feature: Order Chat */
+/* Owner: 2414357 */
+
+.chat-page { max-width: 640px; }
+.chat-box { max-height: 420px; overflow-y: auto; margin: 1rem 0; }
+.chat-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+.chat-message { max-width: 80%; padding: 0.5rem 0.75rem; border-radius: var(--radius); }
+.chat-mine { justify-self: end; background: var(--green); color: #fff; }
+.chat-theirs { justify-self: start; background: var(--green-light); color: var(--text); }
+.chat-meta { margin: 0 0 0.2rem; font-size: 0.75rem; opacity: 0.85; }
+.chat-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-form textarea { padding: 0.5rem; border: 1px solid #c5cbd3; border-radius: 8px; font: inherit; resize: vertical; }
+.chat-count { margin: 0; font-size: 0.8rem; }
+.chat-button { display: inline-block; margin-top: 0.5rem; text-decoration: none; }
+.container a.chat-button { color: #fff; }

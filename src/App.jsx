@@ -15,6 +15,7 @@ import AdminPage from './pages/AdminPage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import SeedPage from './pages/SeedPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import OrderChatPage from './features/order-chat/OrderChatPage.jsx' // Order Chat · 2414357
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="orders/:orderId/chat" element={<OrderChatPage />} />
               </Route>
 
               <Route element={<RoleRoute roles={['student']} />}>
