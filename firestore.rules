@@ -216,6 +216,14 @@ service cloud.firestore {
     }
           
 
+    // — Feature: Easy Ordering (OKU) · owner 2411065 —
+    match /users/{uid}/settings/accessibility {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['largeText', 'highContrast', 'updatedAt'])
+        && request.resource.data.largeText is bool
+        && request.resource.data.highContrast is bool;
+    }
     // Feature: Favourites · owner 2415805
     // Personal data: only the signed-in student who owns a favourite can read,
     // create or delete it. No updates, so studentUid/shopId/type can never change.
