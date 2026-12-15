@@ -1,0 +1,31 @@
+/* Feature: Favourites */
+/* Owner: 2415805 */
+/* Styles are prefixed with .fav- so they do not affect other features. */
+
+.fav-wrap { position: relative; }
+.fav-wrap > .fav-control { position: absolute; top: 0.6rem; right: 0.6rem; }
+
+.fav-control { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0.25rem; }
+.fav-heart {
+  width: 40px; height: 40px; border-radius: 999px;
+  border: 1px solid #c5cbd3; background: #fff; color: #b3261e;
+  font-size: 1.3rem; line-height: 1; cursor: pointer;
+}
+.fav-heart.saved { background: #fdecea; border-color: #b3261e; }
+.fav-heart:disabled { opacity: 0.6; cursor: wait; }
+.fav-heart:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+.menu-card .fav-control { float: right; }
+
+.fav-tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.fav-tab {
+  padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--green);
+  background: #fff; color: var(--green); font: inherit; font-weight: 600; cursor: pointer;
+}
+.fav-tab.active { background: var(--green); color: #fff; }
+
+.fav-card { display: flex; gap: 1rem; align-items: flex-start; }
+.fav-body { flex: 1; min-width: 0; }
+.fav-actions { display: flex; gap: 1rem; align-items: center; margin-top: 0.5rem; }
+.fav-actions a.btn { display: inline-block; text-decoration: none; color: #fff; }
+.fav-ok { color: #1b7a3a; font-size: 0.85rem; margin: 0.4rem 0 0; }
