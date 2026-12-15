@@ -18,7 +18,6 @@
 
 - **One thing the AI got wrong and how I fixed it:** During the Firebase setup, the initial ownership instructions assumed that the seeded vendor document already contained an `ownerUid` field. When I inspected the EAQ Restaurant document in Firestore, the field was missing. I added `ownerUid` manually as a string using the UID of my separate vendor account, checked that the account had the `vendor` role, and tested the vendor dashboard after assigning ownership. This helped me understand the relationship between Firebase Authentication UIDs, Firestore user roles and shop ownership.
 
-<<<<<<< HEAD
 ## 2414357 — Team Member
 
 ### Group Project Setup (4 December 2026)
@@ -30,9 +29,7 @@
 - **What I kept, changed or rejected, and why:** I kept the step-by-step Git guidance and used the suggested JSON structure for my Firas Maju Corner shop. I included eight menu items with unique IDs beginning with my matric number, together with their names, descriptions, prices, categories and availability. I used `git diff origin/main` to compare my local shop data with the original team version. After discovering that two existing shops were missing from my local file, I restored the original `vendors.json` from `origin/main` and added Firas Maju Corner again. I kept the proposed Order Chat documentation, including the `orders/{orderId}/messages` Firestore subcollection and an offline strategy for pending messages. These are plans for the feature, not completed implementation.
 
 - **One thing the AI got wrong and how I fixed it:** The initial review of my pasted `vendors.json` did not reveal that the remote `main` branch contained two additional shops, Kafe Naz and Kafe Top Global. I checked the differences using `git diff origin/main`, identified the missing shop records, restored the original file from `origin/main` and added my own shop again. I then validated the JSON using PowerShell's `ConvertFrom-Json` command.
-=======
 ## 2415805
->>>>>>> origin/main
 
 ### Group Project Setup (3 December 2026)
 
@@ -70,6 +67,15 @@
 
 - **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
 
+### Week 10 — Ratings and Reviews (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I asked Claude to guide me step by step in building Ratings and Reviews in `src/features/ratings/`, including the security rules.
+
+- **What I kept, changed or rejected, and why:** I kept the design where the review ID is the order ID, so each order has only one review.
+
+- **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
 ## 2415805 - Team Member
 
 ### ### Favourites feature (14 December 2026)
@@ -81,10 +87,3 @@
 - **What I kept, changed or rejected, and why:** Edited the suggested file structure so that my feature doesn't use too many files.
 
 - **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.
-
-### 2411065 — Week 10 / v1.0
-
-- **Tool(s):** DeepSeek / ChatGPT
-- **What I asked for:** I asked AI to help me build the Easy Ordering (OKU) feature including the Accessibility Settings page, AccessibilityProvider/Loader to apply settings on sign-in, ReorderButton logic that checks current menu availability using order.vendorId, Firestore security rules for settings/accessibility, and CSS for high contrast.
-- **What I kept, changed or rejected, and why:** I kept the React components and CSS styles, but I changed the addToCart logic to match our CartProvider which only accepts 1 parameter (using a loop for quantity). I rejected hard-coding shop IDs and used order.vendorId to fetch current menu. I also fixed a missing closing brace in firestore.rules.
-- **One thing the AI got wrong and how I fixed it:** The AI initially wrote addToCart(menuItem, item.qty) with 2 parameters, but after checking CartProvider.jsx I noticed it only accepts 1 parameter, so I fixed it using a for-loop to add the correct quantity.

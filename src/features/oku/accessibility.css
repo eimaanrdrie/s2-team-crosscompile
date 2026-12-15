@@ -30,7 +30,6 @@
   margin-bottom: 2rem;
 }
 
-/* ===== BARISAN OPTION ===== */
 .oku-option-row {
   display: flex;
   align-items: center;
@@ -56,7 +55,6 @@
   margin-top: 4px;
 }
 
-/* ===== TOGGLE SWITCH (MACAM PHONE) ===== */
 .oku-switch {
   position: relative;
   display: inline-block;
@@ -101,7 +99,6 @@
   transform: translateX(24px);
 }
 
-/* ===== BUTANG RESET ===== */
 .oku-actions {
   margin-top: 2rem;
   display: flex;
@@ -124,6 +121,7 @@
 }
 
 /* ===== EFFECT LARGE TEXT ===== */
+html.oku-large-text,
 body.oku-large-text {
   font-size: 1.25rem !important;
 }
@@ -138,10 +136,21 @@ body.oku-large-text label {
   font-size: 1.2rem !important;
 }
 
-/* ===== EFFECT HIGH CONTRAST ===== */
-body.oku-high-contrast {
+/* ===== EFFECT HIGH CONTRAST (FULL PAGE) ===== */
+html.oku-high-contrast,
+body.oku-high-contrast,
+body.oku-high-contrast #root,
+body.oku-high-contrast main,
+body.oku-high-contrast .layout,
+body.oku-high-contrast footer {
   background-color: #000000 !important;
   color: #ffff00 !important;
+  min-height: 100vh !important;
+}
+
+html.oku-high-contrast body {
+  margin: 0;
+  background-color: #000000 !important;
 }
 
 body.oku-high-contrast .header {
@@ -151,7 +160,8 @@ body.oku-high-contrast .header {
 
 body.oku-high-contrast .card,
 body.oku-high-contrast .oku-card,
-body.oku-high-contrast .order-list li {
+body.oku-high-contrast .order-list li,
+body.oku-high-contrast .vendor-card {
   background-color: #111111 !important;
   color: #ffff00 !important;
   border: 2px solid #ffff00 !important;
@@ -160,17 +170,57 @@ body.oku-high-contrast .order-list li {
 body.oku-high-contrast strong,
 body.oku-high-contrast h1,
 body.oku-high-contrast h2,
+body.oku-high-contrast h3,
 body.oku-high-contrast p,
 body.oku-high-contrast span,
 body.oku-high-contrast a,
-body.oku-high-contrast .muted {
+body.oku-high-contrast .muted,
+body.oku-high-contrast .price,
+body.oku-high-contrast .user-name {
   color: #ffff00 !important;
 }
 
+/* BUTANG: kuning dengan teks hitam supaya jelas */
 body.oku-high-contrast button,
-body.oku-high-contrast .btn-primary {
+body.oku-high-contrast .btn-primary,
+body.oku-high-contrast a.btn,
+body.oku-high-contrast a[class*="btn"],
+body.oku-high-contrast .vendor-card a,
+body.oku-high-contrast .vendor-card button {
   background-color: #ffff00 !important;
   color: #000000 !important;
   font-weight: bold !important;
   border: 2px solid #ffff00 !important;
+  text-decoration: none !important;
+}
+
+body.oku-high-contrast button.link,
+body.oku-high-contrast .link {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  font-weight: bold !important;
+  padding: 4px 8px !important;
+  border-radius: 4px !important;
+}
+
+/* Paksa butang/status badge dalam vendor card jadi jelas */
+body.oku-high-contrast .vendor-card *,
+body.oku-high-contrast .card * {
+  color: #ffff00 !important;
+}
+
+/* "Open now" / status badge: latar cerah, teks hitam */
+body.oku-high-contrast .vendor-card span,
+body.oku-high-contrast .vendor-card small,
+body.oku-high-contrast .vendor-card .status,
+body.oku-high-contrast .vendor-card .badge,
+body.oku-high-contrast .vendor-card .open-status,
+body.oku-high-contrast .vendor-card p:last-child,
+body.oku-high-contrast .card span {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  font-weight: bold !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  display: inline-block !important;
 }
