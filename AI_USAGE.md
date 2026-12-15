@@ -81,3 +81,10 @@
 - **What I kept, changed or rejected, and why:** Edited the suggested file structure so that my feature doesn't use too many files.
 
 - **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.
+
+### 2411065 — Week 10 / v1.0
+
+- **Tool(s):** DeepSeek / ChatGPT
+- **What I asked for:** I asked AI to help me build the Easy Ordering (OKU) feature including the Accessibility Settings page, AccessibilityProvider/Loader to apply settings on sign-in, ReorderButton logic that checks current menu availability using order.vendorId, Firestore security rules for settings/accessibility, and CSS for high contrast.
+- **What I kept, changed or rejected, and why:** I kept the React components and CSS styles, but I changed the addToCart logic to match our CartProvider which only accepts 1 parameter (using a loop for quantity). I rejected hard-coding shop IDs and used order.vendorId to fetch current menu. I also fixed a missing closing brace in firestore.rules.
+- **One thing the AI got wrong and how I fixed it:** The AI initially wrote addToCart(menuItem, item.qty) with 2 parameters, but after checking CartProvider.jsx I noticed it only accepts 1 parameter, so I fixed it using a for-loop to add the correct quantity.
