@@ -56,10 +56,11 @@ function RatingForm({ order }) {
       setOpen(false);
       setSuccess(true);
     } catch (err) {
-      // permission-denied also covers a second review for the same order
+      // permission-denied means the Firestore rules blocked the write
+      console.error("Review not saved:", err);
       setError(
         err.code === "permission-denied"
-          ? "This order cannot be reviewed (it may already have a review)."
+          ? "Could not submit your review: permission denied by the Firestore security rules."
           : `Could not submit your review: ${err.message}`,
       );
     } finally {
