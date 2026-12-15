@@ -1,29 +1,176 @@
 /* Feature: Easy Ordering (OKU) */
 /* Owner: 2411065 */
 
-/* Bila class ni aktif kat body, semua text jadi besar */
+/* ===== LAYOUT HALAMAN SETTINGS ===== */
+.oku-page-wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.oku-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+}
+
+.oku-title {
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+  color: #00685e;
+  font-size: 1.6rem;
+}
+
+.oku-subtitle {
+  color: #64748b;
+  margin-bottom: 2rem;
+}
+
+/* ===== BARISAN OPTION ===== */
+.oku-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 1rem;
+}
+
+.oku-option-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.oku-option-text strong {
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+.oku-option-text span {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* ===== TOGGLE SWITCH (MACAM PHONE) ===== */
+.oku-switch {
+  position: relative;
+  display: inline-block;
+  width: 54px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.oku-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.oku-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #cbd5e1;
+  transition: 0.3s;
+  border-radius: 30px;
+}
+
+.oku-slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.oku-switch input:checked + .oku-slider {
+  background-color: #00685e;
+}
+
+.oku-switch input:checked + .oku-slider:before {
+  transform: translateX(24px);
+}
+
+/* ===== BUTANG RESET ===== */
+.oku-actions {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.oku-reset-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.oku-reset-btn:hover {
+  background-color: #dc2626;
+}
+
+/* ===== EFFECT LARGE TEXT ===== */
 body.oku-large-text {
   font-size: 1.25rem !important;
 }
-
-body.oku-large-text h1 { font-size: 2.5rem !important; }
+body.oku-large-text h1 { font-size: 2.4rem !important; }
 body.oku-large-text h2 { font-size: 2rem !important; }
-body.oku-large-text h3 { font-size: 1.75rem !important; }
-body.oku-large-text p, 
-body.oku-large-text span, 
+body.oku-large-text p,
+body.oku-large-text span,
 body.oku-large-text button,
-body.oku-large-text a { 
-  font-size: 1.25rem !important; 
+body.oku-large-text a,
+body.oku-large-text strong,
+body.oku-large-text label {
+  font-size: 1.2rem !important;
 }
 
-/* Bila class high contrast aktif */
+/* ===== EFFECT HIGH CONTRAST ===== */
 body.oku-high-contrast {
   background-color: #000000 !important;
-  color: #ffff00 !important; /* Kuning terang atas hitam */
+  color: #ffff00 !important;
 }
 
+body.oku-high-contrast .header {
+  background-color: #111111 !important;
+  border-bottom: 2px solid #ffff00 !important;
+}
+
+body.oku-high-contrast .card,
+body.oku-high-contrast .oku-card,
+body.oku-high-contrast .order-list li {
+  background-color: #111111 !important;
+  color: #ffff00 !important;
+  border: 2px solid #ffff00 !important;
+}
+
+body.oku-high-contrast strong,
+body.oku-high-contrast h1,
+body.oku-high-contrast h2,
+body.oku-high-contrast p,
+body.oku-high-contrast span,
 body.oku-high-contrast a,
-body.oku-high-contrast button {
-  color: #00ffff !important; /* Cyan untuk butang/link */
+body.oku-high-contrast .muted {
+  color: #ffff00 !important;
+}
+
+body.oku-high-contrast button,
+body.oku-high-contrast .btn-primary {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  font-weight: bold !important;
   border: 2px solid #ffff00 !important;
 }

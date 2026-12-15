@@ -12,18 +12,26 @@ export default function AccessibilityPage() {
   const [loading, setLoading] = useState(true);
 
   // 1. Ambil setting dari Firebase bila page dibuka
-  useEffect(() => {
-    if (user) {
-      getAccessibilitySettings(user.uid).then((data) => {
+   useEffect(() => {
+    if (!user) {
+      setLoading(false);
+      return;
+    }
+
+    getAccessibilitySettings(user.uid)
+      .then((data) => {
         setLargeText(data.largeText || false);
         setHighContrast(data.highContrast || false);
-        setLoading(false);
         
-        // Terapkan class CSS kalau setting dah aktif
         if (data.largeText) document.body.classList.add("oku-large-text");
         if (data.highContrast) document.body.classList.add("oku-high-contrast");
+      })
+      .catch((err) => {
+        console.error("Failed to load settings:", err);
+      })
+      .finally(() => {
+        setLoading(false); // Pastikan dia sentiasa berhenti loading
       });
-    }
   }, [user]);
 
   // 2. Fungsi bila user tekan butang toggle
@@ -67,43 +75,50 @@ export default function AccessibilityPage() {
     }
   };
 
-  if (loading) return <div>Loading settings...</div>;
+   if (loading) return <div className="oku-loading">Loading settings...</div>;
 
   return (
-    <div style={{ padding: "20px", maxWidth: "600px", margin: "auto" }}>
-      <h1>Accessibility Settings (OKU)</h1>
-      <p>Make the app easier to read and use.</p>
+    <div className="oku-page-wrapper">
+      <div className="oku-card">
+        <h1 className="oku-title">Accessibility Settings (OKU)</h1>
+        <p className="oku-subtitle">Make CampusEats easier to read and use.</p>
 
-      <div style={{ margin: "20px 0", fontSize: "1.2rem" }}>
-        <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}>
-          <input 
-            type="checkbox" 
-            checked={largeText} 
-            onChange={() => handleToggle("largeText")}
-            style={{ width: "24px", height: "24px" }}
-          />
-          Enable Large Text
-        </label>
+        <div className="oku-option-row">
+          <div className="oku-option-text">
+            <strong>Enable Large Text</strong>
+            <span>Increases font size across the entire app.</span>
+          </div>
+          <label className="oku-switch">
+            <input 
+              type="checkbox" 
+              checked={largeText} 
+              onChange={() => handleToggle("largeText")}
+            />
+            <span className="oku-slider"></span>
+          </label>
+        </div>
+
+        <div className="oku-option-row">
+          <div className="oku-option-text">
+            <strong>Enable High Contrast</strong>
+            <span>Uses bright yellow text on a dark background.</span>
+          </div>
+          <label className="oku-switch">
+            <input 
+              type="checkbox" 
+              checked={highContrast} 
+              onChange={() => handleToggle("highContrast")}
+            />
+            <span className="oku-slider"></span>
+          </label>
+        </div>
+
+        <div className="oku-actions">
+          <button className="oku-reset-btn" onClick={handleReset}>
+            Reset to Default
+          </button>
+        </div>
       </div>
-
-      <div style={{ margin: "20px 0", fontSize: "1.2rem" }}>
-        <label style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }}>
-          <input 
-            type="checkbox" 
-            checked={highContrast} 
-            onChange={() => handleToggle("highContrast")}
-            style={{ width: "24px", height: "24px" }}
-          />
-          Enable High Contrast
-        </label>
-      </div>
-
-      <button 
-        onClick={handleReset}
-        style={{ padding: "10px 20px", backgroundColor: "#ff4d4d", color: "white", border: "none", borderRadius: "5px", cursor: "pointer", marginTop: "20px" }}
-      >
-        Reset to Default
-      </button>
     </div>
   );
 }

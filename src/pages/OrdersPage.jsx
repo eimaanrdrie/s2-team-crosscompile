@@ -4,19 +4,60 @@ import { Loading } from '../components/Status.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import OrderStatus from '../components/OrderStatus.jsx'
 import { useCart } from "../hooks/useCart";
-import { useAuth } from "../hooks/useAuth";
-import { db } from "../firebase"; // Kalau nak check latest menu
+import { db } from "../firebase";
+import { collection, getDocs } from "firebase/firestore";
+
+// Feature: Easy Ordering (OKU)
+// Owner: 2411065
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
   const { addToCart } = useCart(); 
-  const handleReorder = (order) => {
-    if (order.items && order.items.length > 0) {
-      order.items.forEach(item => {
-          addToCart(item, item.qty); 
+
+  const handleReorder = async (order) => {
+    try {
+      // 1. Ambil menu terkini dari subcollection vendors/{vendorId}/menu
+      const menuRef = collection(db, "vendors", order.vendorId, "menu");
+      const querySnapshot = await getDocs(menuRef);
+      
+      const currentMenu = [];
+      querySnapshot.forEach((docSnap) => {
+        currentMenu.push({ id: docSnap.id, ...docSnap.data() });
       });
-      alert("All available items added back to your cart!");
+
+      let addedCount = 0;
+      let unavailableItems = [];
+
+      // 2. Semak setiap item dalam order lama
+      order.items.forEach((item) => {
+        const menuItem = currentMenu.find(
+          (m) => m.id === item.id || m.name === item.name
+        );
+
+        // Pastikan item masih ada dan available
+        if (menuItem && menuItem.available !== false) {
+          // addToCart hanya terima 1 parameter, jadi kita loop ikut qty
+          const qty = item.qty || 1;
+          for (let i = 0; i < qty; i++) {
+            addToCart(menuItem);
+          }
+          addedCount++;
+        } else {
+          unavailableItems.push(item.name);
+        }
+      });
+
+      // 3. Beri maklum balas kepada user
+      if (addedCount > 0) {
+        alert("Available items added back to your cart!");
       }
+      if (unavailableItems.length > 0) {
+        alert(`Unavailable items skipped: ${unavailableItems.join(", ")}`);
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to reorder. Please try again.");
+    }
   };
 
   if (loading) return <Loading />
@@ -58,13 +99,15 @@ function OrdersPage() {
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
+            
             {order.status === 'Received' && <OrderActions order={order} />}
-                        {order.status === 'Collected' && (
+            
+            {order.status === 'Collected' && (
               <button 
                 type="button"
                 onClick={() => handleReorder(order)}
-                className="btn btn-primary" // Guna class yang sama macam butang kawan awak
-                style={{ marginTop: '10px' }}
+                className="btn btn-primary"
+                style={{ marginTop: '10px', width: '100%' }}
               >
                 🔄 One-Tap Reorder
               </button>

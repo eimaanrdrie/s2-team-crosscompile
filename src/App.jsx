@@ -16,47 +16,51 @@ import DashboardPage from "./pages/DashboardPage.jsx";
 import SeedPage from "./pages/SeedPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import FavouritesPage from "./features/favourites/FavouritesPage.jsx";
+import AccessibilityPage from "./features/oku/AccessibilityPage";
+import AccessibilityLoader from "./features/oku/AccessibilityLoader";
+import "./features/oku/accessibility.css";
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <CartProvider>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<HomePage />} />
-              <Route path="vendor/:id" element={<VendorPage />} />
-              <Route path="login" element={<LoginPage />} />
-              <Route path="register" element={<RegisterPage />} />
+        <AccessibilityLoader />
+          <CartProvider>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<HomePage />} />
+                <Route path="vendor/:id" element={<VendorPage />} />
+                <Route path="login" element={<LoginPage />} />
+                <Route path="register" element={<RegisterPage />} />
 
-              <Route element={<ProtectedRoute />}>
-                <Route path="cart" element={<CartPage />} />
-                <Route path="orders" element={<OrdersPage />} />
-                <Route path="settings" element={<AccessibilityPage />} />
+                <Route element={<ProtectedRoute />}>
+                  <Route path="cart" element={<CartPage />} />
+                  <Route path="orders" element={<OrdersPage />} />
+                  <Route path="settings" element={<AccessibilityPage />} />
+                </Route>
+
+                <Route element={<RoleRoute roles={["student"]} />}>
+                  <Route path="become-vendor" element={<BecomeVendorPage />} />
+                  <Route path="favourites" element={<FavouritesPage />} />
+                </Route>
+
+                <Route element={<RoleRoute roles={["vendor"]} />}>
+                  <Route path="dashboard" element={<DashboardPage />} />
+                </Route>
+
+                <Route element={<RoleRoute roles={["admin"]} />}>
+                  <Route path="admin" element={<AdminPage />} />
+                  {import.meta.env.DEV && (
+                    <Route path="seed" element={<SeedPage />} />
+                  )}
+                </Route>
+
+                <Route path="*" element={<NotFoundPage />} />
               </Route>
-
-              <Route element={<RoleRoute roles={["student"]} />}>
-                <Route path="become-vendor" element={<BecomeVendorPage />} />
-                <Route path="favourites" element={<FavouritesPage />} />
-              </Route>
-
-              <Route element={<RoleRoute roles={["vendor"]} />}>
-                <Route path="dashboard" element={<DashboardPage />} />
-              </Route>
-
-              <Route element={<RoleRoute roles={["admin"]} />}>
-                <Route path="admin" element={<AdminPage />} />
-                {import.meta.env.DEV && (
-                  <Route path="seed" element={<SeedPage />} />
-                )}
-              </Route>
-
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </CartProvider>
-      </AuthProvider>
-    </BrowserRouter>
+            </Routes>
+          </CartProvider>
+        </AuthProvider>
+      </BrowserRouter>
   );
 }
 
