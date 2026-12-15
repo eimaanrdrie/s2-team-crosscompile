@@ -8,6 +8,7 @@ import { useMyOrders } from '../hooks/useMyOrders.js'
 import { Loading } from '../components/Status.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import OrderStatus from '../components/OrderStatus.jsx'
+import RatingForm from '../features/ratings/RatingForm.jsx'
 import { useCart } from '../hooks/useCart.js'
 import { db } from '../firebase.js'
 import { collection, getDocs } from 'firebase/firestore'
@@ -155,6 +156,8 @@ function OrdersPage() {
             {order.status === 'Received' && (
               <OrderActions order={order} />
             )}
+
+            {order.status === 'Collected' && <RatingForm order={order} />}
 
             {order.status === 'Collected' && (
               <button
