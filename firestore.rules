@@ -182,6 +182,39 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+    // ── Feature: Ratings and Reviews · owner 2412663 ──
+    match /reviews/{orderId} {
+      function reviewedOrder() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
+
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'orderId', 'shopId', 'studentUid', 'rating', 'comment', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'orderId', 'shopId', 'studentUid', 'rating', 'comment', 'createdAt'
+        ])
+        && request.resource.data.orderId == orderId
+        && request.resource.data.studentUid == request.auth.uid
+        && exists(/databases/$(database)/documents/orders/$(orderId))
+        && reviewedOrder().studentUid == request.auth.uid
+        && reviewedOrder().status == 'Collected'
+        && request.resource.data.shopId == reviewedOrder().vendorId
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 300
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isAdmin();
+    }
+          
 
     // Feature: Favourites · owner 2415805
     // Personal data: only the signed-in student who owns a favourite can read,

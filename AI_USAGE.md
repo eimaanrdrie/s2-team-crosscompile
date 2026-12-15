@@ -18,7 +18,6 @@
 
 - **One thing the AI got wrong and how I fixed it:** During the Firebase setup, the initial ownership instructions assumed that the seeded vendor document already contained an `ownerUid` field. When I inspected the EAQ Restaurant document in Firestore, the field was missing. I added `ownerUid` manually as a string using the UID of my separate vendor account, checked that the account had the `vendor` role, and tested the vendor dashboard after assigning ownership. This helped me understand the relationship between Firebase Authentication UIDs, Firestore user roles and shop ownership.
 
-<<<<<<< HEAD
 ## 2414357 — Team Member
 
 ### Group Project Setup (4 December 2026)
@@ -30,9 +29,7 @@
 - **What I kept, changed or rejected, and why:** I kept the step-by-step Git guidance and used the suggested JSON structure for my Firas Maju Corner shop. I included eight menu items with unique IDs beginning with my matric number, together with their names, descriptions, prices, categories and availability. I used `git diff origin/main` to compare my local shop data with the original team version. After discovering that two existing shops were missing from my local file, I restored the original `vendors.json` from `origin/main` and added Firas Maju Corner again. I kept the proposed Order Chat documentation, including the `orders/{orderId}/messages` Firestore subcollection and an offline strategy for pending messages. These are plans for the feature, not completed implementation.
 
 - **One thing the AI got wrong and how I fixed it:** The initial review of my pasted `vendors.json` did not reveal that the remote `main` branch contained two additional shops, Kafe Naz and Kafe Top Global. I checked the differences using `git diff origin/main`, identified the missing shop records, restored the original file from `origin/main` and added my own shop again. I then validated the JSON using PowerShell's `ConvertFrom-Json` command.
-=======
 ## 2415805
->>>>>>> origin/main
 
 ### Group Project Setup (3 December 2026)
 
@@ -67,6 +64,16 @@
 - **What I asked for:** I used AI to help me understand the setup instructions, check the format of my shop entry in `vendors.json` and structure my feature plan in the README.
 
 - **What I kept, changed or rejected, and why:** I kept the suggested format so my entries match the other members' entries. I used my own shop data from my individual project and made sure all IDs start with my matric number.
+
+- **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
+
+### Week 10 — Ratings and Reviews (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I asked Claude to guide me step by step in building Ratings and Reviews in `src/features/ratings/`, including the security rules.
+
+- **What I kept, changed or rejected, and why:** I kept the design where the review ID is the order ID, so each order has only one review.
 
 - **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
 

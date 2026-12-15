@@ -13,6 +13,7 @@ import { db } from '../firebase.js'
 import { useAuth } from '../hooks/useAuth.js'
 import { subscribeToMyVendors } from '../services/vendors.js'
 import { Loading } from '../components/Status.jsx'
+import ShopReviews from '../features/ratings/ShopReviews.jsx' 
 
 const STATUSES = ['Received', 'Preparing', 'Ready', 'Collected']
 
@@ -342,6 +343,7 @@ function ShopDashboard({ vendor }) {
           {error && <p className="field-error" role="alert">{error}</p>}
           <ShopOrders vendorId={vendor.id} />
           <MenuManager vendorId={vendor.id} />
+          <ShopReviews shopId={vendor.id} title="Customer feedback" />
         </>
       )}
     </section>
