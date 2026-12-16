@@ -9,6 +9,7 @@ import { Loading } from '../components/Status.jsx'
 import OrderActions from '../components/OrderActions.jsx'
 import OrderStatus from '../components/OrderStatus.jsx'
 import RatingForm from '../features/ratings/RatingForm.jsx'
+import ChatButton from '../features/order-chat/ChatButton.jsx' // Order Chat · 2414357
 import { useCart } from '../hooks/useCart.js'
 import { db } from '../firebase.js'
 import { collection, getDocs } from 'firebase/firestore'
@@ -155,6 +156,10 @@ function OrdersPage() {
 
             {order.status === 'Received' && (
               <OrderActions order={order} />
+            )}
+
+            {order.status !== 'Collected' && (
+              <ChatButton orderId={order.id} label="Chat with Vendor" />
             )}
 
             {order.status === 'Collected' && <RatingForm order={order} />}

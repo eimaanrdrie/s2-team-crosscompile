@@ -19,6 +19,7 @@ import FavouritesPage from "./features/favourites/FavouritesPage.jsx";
 import AccessibilityPage from "./features/oku/AccessibilityPage";
 import AccessibilityLoader from "./features/oku/AccessibilityLoader";
 import "./features/oku/accessibility.css";
+import OrderChatPage from "./features/order-chat/OrderChatPage.jsx"; // Order Chat · 2414357
 
 function App() {
   return (
@@ -36,6 +37,7 @@ function App() {
                 <Route element={<ProtectedRoute />}>
                   <Route path="cart" element={<CartPage />} />
                   <Route path="orders" element={<OrdersPage />} />
+                  <Route path="orders/:orderId/chat" element={<OrderChatPage />} />
                   <Route path="settings" element={<AccessibilityPage />} />
                 </Route>
 

@@ -29,6 +29,19 @@
 - **What I kept, changed or rejected, and why:** I kept the step-by-step Git guidance and used the suggested JSON structure for my Firas Maju Corner shop. I included eight menu items with unique IDs beginning with my matric number, together with their names, descriptions, prices, categories and availability. I used `git diff origin/main` to compare my local shop data with the original team version. After discovering that two existing shops were missing from my local file, I restored the original `vendors.json` from `origin/main` and added Firas Maju Corner again. I kept the proposed Order Chat documentation, including the `orders/{orderId}/messages` Firestore subcollection and an offline strategy for pending messages. These are plans for the feature, not completed implementation.
 
 - **One thing the AI got wrong and how I fixed it:** The initial review of my pasted `vendors.json` did not reveal that the remote `main` branch contained two additional shops, Kafe Naz and Kafe Top Global. I checked the differences using `git diff origin/main`, identified the missing shop records, restored the original file from `origin/main` and added my own shop again. I then validated the JSON using PowerShell's `ConvertFrom-Json` command.
+
+### v1.0 — Order Chat (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I asked Claude to break down the v1.0 guide into steps for my Order Chat feature. Claude analysed the group repository and generated the feature files in `src/features/order-chat/` (`OrderChatPage.jsx`, `ChatButton.jsx`, `ChatMessage.jsx`, `MessageInput.jsx`, `chatService.js`, `chat.css`), the route in `App.jsx`, the Chat buttons in `OrdersPage.jsx` and `DashboardPage.jsx`, and a separate Order Chat rules block in `firestore.rules`. I applied the code as a Git patch on my `feature-order-chat` branch. I also asked for help testing the feature and the security rules.
+
+- **What I kept, changed or rejected, and why:** I kept the generated structure because it reuses the existing `db`, `useAuth`, `Loading` component and order data, follows the `orders/{orderId}/messages` data model from the guide, and derives `shopId` from `order.vendorId` instead of hard-coding shop IDs. With the lead's permission, I added my rules block to the live Firestore rules in the Firebase Console without removing the existing blocks, including the Favourites rules.
+
+- **One thing the AI got wrong and how I fixed it:** When the Rules Playground first showed an `invalid_argument` error on `exists()`, Claude suggested the cause was the function parameter name `orderId` and told me to rename it. I tested the original rules again with the correct document path and they worked, so the rename was not needed. I kept the original rules and did not publish the suggested change.
+
+- **Verification:** `npm run build` completed successfully. I tested the chat live using two browser sessions (Test Student and my vendor account for Firas Maju Corner) and confirmed that messages appear without refreshing. I checked the saved message documents in Firestore (`shopId`, `senderUid`, `senderRole`, `message`, `createdAt`). In the Rules Playground, read was allowed for the order's student and for my vendor account, and denied for an unrelated UID and for another shop's vendor. Updating a message was denied.
+
 ## 2415805
 
 ### Group Project Setup (3 December 2026)
