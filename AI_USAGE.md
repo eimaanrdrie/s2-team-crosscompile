@@ -79,3 +79,41 @@
 - **What I kept, changed or rejected, and why:** I kept the suggested format so my entries match the other members' entries. I used my own shop data from my individual project and made sure all IDs start with my matric number.
 
 - **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
+
+### Week 10 — Ratings and Reviews (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I asked Claude to guide me step by step in building Ratings and Reviews in `src/features/ratings/`, including the security rules.
+
+- **What I kept, changed or rejected, and why:** I kept the design where the review ID is the order ID, so each order has only one review.
+
+- **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
+
+## 2415805 - Team Member
+
+### Favourites feature (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** files and structure suggestion of my feature and checking my rules placement.
+
+- **What I kept, changed or rejected, and why:** Edited the suggested file structure so that my feature doesn't use too many files.
+
+- **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.
+
+### 2411065 — Week 10 / v1.0
+
+- **Tool(s):** DeepSeek / ChatGPT
+- **What I asked for:** I asked AI to help me build the Easy Ordering (OKU) feature including the Accessibility Settings page, AccessibilityProvider/Loader to apply settings on sign-in, ReorderButton logic that checks current menu availability using order.vendorId, Firestore security rules for settings/accessibility, and CSS for high contrast.
+- **What I kept, changed or rejected, and why:** I kept the React components and CSS styles, but I changed the addToCart logic to match our CartProvider which only accepts 1 parameter (using a loop for quantity). I rejected hard-coding shop IDs and used order.vendorId to fetch current menu. I also fixed a missing closing brace in firestore.rules.
+- **One thing the AI got wrong and how I fixed it:** The AI initially wrote addToCart(menuItem, item.qty) with 2 parameters, but after checking CartProvider.jsx I noticed it only accepts 1 parameter, so I fixed it using a for-loop to add the correct quantity.
+
+#### PR #10 review fixes (15 December 2026)
+
+- **Tool(s):** ChatGPT
+- **What I asked for:** I asked ChatGPT to interpret the reviewer feedback, inspect my OrdersPage.jsx code and guide me through fixing the reorder functionality and recovering my missing AI usage entry.
+- **What I kept, changed or rejected, and why:** I used item.itemId to match current menu items, included vendorId and vendorName when adding items to the cart, and added navigation to /cart after a successful reorder. I retained the quantity loop, current menu prices and availability checks. I kept the existing shared CartProvider unchanged.
+- **Verification:** I tested the reorder flow, including quantities, current prices, cart navigation, checkout, orders from two shops and unavailable items, and reported that all nine checklist items passed. Firestore rule verification and the final production build remain pending.
+- **Documentation correction:** I recovered my original Week 10 entry from commit 86bdeba, preserved the other members' existing entries and excluded the Ratings and Reviews Week 10 entry, which belongs to PR #11.
+

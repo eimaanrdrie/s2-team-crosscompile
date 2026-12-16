@@ -182,6 +182,102 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+    // ── Feature: Ratings and Reviews · owner 2412663 ──
+    match /reviews/{orderId} {
+      function reviewedOrder() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
+
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'orderId', 'shopId', 'studentUid', 'rating', 'comment', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'orderId', 'shopId', 'studentUid', 'rating', 'comment', 'createdAt'
+        ])
+        && request.resource.data.orderId == orderId
+        && request.resource.data.studentUid == request.auth.uid
+        && exists(/databases/$(database)/documents/orders/$(orderId))
+        && reviewedOrder().studentUid == request.auth.uid
+        && reviewedOrder().status == 'Collected'
+        && request.resource.data.shopId == reviewedOrder().vendorId
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 300
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isAdmin();
+    }
+          
+
+    // — Feature: Easy Ordering (OKU) · owner 2411065 —
+    match /users/{uid}/settings/accessibility {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['largeText', 'highContrast', 'updatedAt'])
+        && request.resource.data.largeText is bool
+        && request.resource.data.highContrast is bool;
+    }
+    // Feature: Favourites · owner 2415805
+    // Personal data: only the signed-in student who owns a favourite can read,
+    // create or delete it. No updates, so studentUid/shopId/type can never change.
+    function favouriteKeys() {
+      return ['studentUid', 'type', 'shopId', 'vendorName', 'itemId',
+              'itemName', 'originalPrice', 'quantity', 'createdAt'];
+    }
+
+    function validShopFavourite(data) {
+      return data.type == 'shop'
+        && data.itemId == null
+        && data.itemName == null
+        && data.originalPrice == null;
+    }
+
+    function validItemFavourite(data) {
+      return data.type == 'item'
+        && data.itemId is string
+        && data.itemId.size() > 0
+        && exists(/databases/$(database)/documents/vendors/$(data.shopId)/menu/$(data.itemId))
+        && data.itemName is string
+        && data.itemName.size() > 0
+        && data.itemName.size() <= 100
+        && data.originalPrice is number
+        && data.originalPrice > 0;
+    }
+
+    match /favourites/{favouriteId} {
+      allow read: if isStudent()
+        && resource.data.studentUid == request.auth.uid;
+
+      allow create: if isStudent()
+        && request.resource.data.keys().hasOnly(favouriteKeys())
+        && request.resource.data.keys().hasAll(favouriteKeys())
+        && request.resource.data.studentUid == request.auth.uid
+        && request.resource.data.shopId is string
+        && exists(/databases/$(database)/documents/vendors/$(request.resource.data.shopId))
+        && get(/databases/$(database)/documents/vendors/$(request.resource.data.shopId)).data.approved == true
+        && request.resource.data.vendorName is string
+        && request.resource.data.vendorName.size() <= 100
+        && (validShopFavourite(request.resource.data)
+            || validItemFavourite(request.resource.data))
+        && favouriteId == request.auth.uid + '__' + request.resource.data.shopId + '__'
+             + (request.resource.data.type == 'shop' ? 'shop' : request.resource.data.itemId)
+        && request.resource.data.quantity is int
+        && request.resource.data.quantity >= 1
+        && request.resource.data.quantity <= 20
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isStudent()
+        && resource.data.studentUid == request.auth.uid;
+    }
 
     // Feature: Order Chat · owner 2414357
     // orders/{orderId}/messages/{messageId}
@@ -220,6 +316,7 @@ service cloud.firestore {
         && request.resource.data.message.trim().size() > 0
         && request.resource.data.message.size() <= 500
         && request.resource.data.createdAt == request.time
+        && chatOrder(orderId).status != 'Collected'
         && (
           (request.resource.data.senderRole == 'student' && isChatStudent(orderId))
           || (request.resource.data.senderRole == 'vendor' && isChatVendor(orderId))
