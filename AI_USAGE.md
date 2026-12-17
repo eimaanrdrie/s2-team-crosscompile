@@ -25,7 +25,6 @@
 - **What I kept, changed or rejected, and why:** I retained the existing application architecture, authentication, vendor dashboard and visual design. I used the AI-generated implementation with a pending reservation workflow that reduces available stock upon vendor confirmation. Offline functionality was deferred to v1.1.
 - **How I verified the result:** I installed the implementation locally, completed the production build and manually tested offer creation, student reservations, vendor confirmation, stock reduction, rejection and cross-shop functionality using the shared Firebase project. I also performed allowed and denied Rules Playground tests. The vendor ownership simulation initially returned an execution error, while the student ownership, unauthenticated access and cross-shop denial tests produced the expected results.
 
-<<<<<<< HEAD
 ## 2414357 — Team Member
 
 ### Group Project Setup (4 December 2026)
@@ -37,9 +36,20 @@
 - **What I kept, changed or rejected, and why:** I kept the step-by-step Git guidance and used the suggested JSON structure for my Firas Maju Corner shop. I included eight menu items with unique IDs beginning with my matric number, together with their names, descriptions, prices, categories and availability. I used `git diff origin/main` to compare my local shop data with the original team version. After discovering that two existing shops were missing from my local file, I restored the original `vendors.json` from `origin/main` and added Firas Maju Corner again. I kept the proposed Order Chat documentation, including the `orders/{orderId}/messages` Firestore subcollection and an offline strategy for pending messages. These are plans for the feature, not completed implementation.
 
 - **One thing the AI got wrong and how I fixed it:** The initial review of my pasted `vendors.json` did not reveal that the remote `main` branch contained two additional shops, Kafe Naz and Kafe Top Global. I checked the differences using `git diff origin/main`, identified the missing shop records, restored the original file from `origin/main` and added my own shop again. I then validated the JSON using PowerShell's `ConvertFrom-Json` command.
-=======
+
+### v1.0 — Order Chat (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I asked Claude to break down the v1.0 guide into steps for my Order Chat feature. Claude analysed the group repository and generated the feature files in `src/features/order-chat/` (`OrderChatPage.jsx`, `ChatButton.jsx`, `ChatMessage.jsx`, `MessageInput.jsx`, `chatService.js`, `chat.css`), the route in `App.jsx`, the Chat buttons in `OrdersPage.jsx` and `DashboardPage.jsx`, and a separate Order Chat rules block in `firestore.rules`. I applied the code as a Git patch on my `feature-order-chat` branch. I also asked for help testing the feature and the security rules.
+
+- **What I kept, changed or rejected, and why:** I kept the generated structure because it reuses the existing `db`, `useAuth`, `Loading` component and order data, follows the `orders/{orderId}/messages` data model from the guide, and derives `shopId` from `order.vendorId` instead of hard-coding shop IDs. With the lead's permission, I added my rules block to the live Firestore rules in the Firebase Console without removing the existing blocks, including the Favourites rules.
+
+- **One thing the AI got wrong and how I fixed it:** When the Rules Playground first showed an `invalid_argument` error on `exists()`, Claude suggested the cause was the function parameter name `orderId` and told me to rename it. I tested the original rules again with the correct document path and they worked, so the rename was not needed. I kept the original rules and did not publish the suggested change.
+
+- **Verification:** `npm run build` completed successfully. I tested the chat live using two browser sessions (Test Student and my vendor account for Firas Maju Corner) and confirmed that messages appear without refreshing. I checked the saved message documents in Firestore (`shopId`, `senderUid`, `senderRole`, `message`, `createdAt`). In the Rules Playground, read was allowed for the order's student and for my vendor account, and denied for an unrelated UID and for another shop's vendor. Updating a message was denied.
+
 ## 2415805
->>>>>>> origin/main
 
 ### Group Project Setup (3 December 2026)
 
@@ -77,9 +87,19 @@
 
 - **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
 
+### Week 10 — Ratings and Reviews (14 December 2026)
+
+- **Tool(s):** Claude
+
+- **What I asked for:** I asked Claude to guide me step by step in building Ratings and Reviews in `src/features/ratings/`, including the security rules.
+
+- **What I kept, changed or rejected, and why:** I kept the design where the review ID is the order ID, so each order has only one review.
+
+- **One thing the AI got wrong and how I fixed it:** Nothing significant, as I only used it for guidance and formatting.
+
 ## 2415805 - Team Member
 
-### ### Favourites feature (14 December 2026)
+### Favourites feature (14 December 2026)
 
 - **Tool(s):** Claude
 
@@ -88,3 +108,18 @@
 - **What I kept, changed or rejected, and why:** Edited the suggested file structure so that my feature doesn't use too many files.
 
 - **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.
+
+### 2411065 — Week 10 / v1.0
+
+- **Tool(s):** DeepSeek / ChatGPT
+- **What I asked for:** I asked AI to help me build the Easy Ordering (OKU) feature including the Accessibility Settings page, AccessibilityProvider/Loader to apply settings on sign-in, ReorderButton logic that checks current menu availability using order.vendorId, Firestore security rules for settings/accessibility, and CSS for high contrast.
+- **What I kept, changed or rejected, and why:** I kept the React components and CSS styles, but I changed the addToCart logic to match our CartProvider which only accepts 1 parameter (using a loop for quantity). I rejected hard-coding shop IDs and used order.vendorId to fetch current menu. I also fixed a missing closing brace in firestore.rules.
+- **One thing the AI got wrong and how I fixed it:** The AI initially wrote addToCart(menuItem, item.qty) with 2 parameters, but after checking CartProvider.jsx I noticed it only accepts 1 parameter, so I fixed it using a for-loop to add the correct quantity.
+
+#### PR #10 review fixes (15 December 2026)
+
+- **Tool(s):** ChatGPT
+- **What I asked for:** I asked ChatGPT to interpret the reviewer feedback, inspect my OrdersPage.jsx code and guide me through fixing the reorder functionality and recovering my missing AI usage entry.
+- **What I kept, changed or rejected, and why:** I used item.itemId to match current menu items, included vendorId and vendorName when adding items to the cart, and added navigation to /cart after a successful reorder. I retained the quantity loop, current menu prices and availability checks. I kept the existing shared CartProvider unchanged.
+- **Verification:** I tested the reorder flow, including quantities, current prices, cart navigation, checkout, orders from two shops and unavailable items, and reported that all nine checklist items passed. Firestore rule verification and the final production build remain pending.
+- **Documentation correction:** I recovered my original Week 10 entry from commit 86bdeba, preserved the other members' existing entries and excluded the Ratings and Reviews Week 10 entry, which belongs to PR #11.

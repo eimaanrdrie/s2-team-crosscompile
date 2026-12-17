@@ -261,7 +261,48 @@ service cloud.firestore {
         && resource.data.studentUid == request.auth.uid
         && resource.data.status == 'Received';
     }
+    // ── Feature: Ratings and Reviews · owner 2412663 ──
+    match /reviews/{orderId} {
+      function reviewedOrder() {
+        return get(/databases/$(database)/documents/orders/$(orderId)).data;
+      }
 
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'orderId', 'shopId', 'studentUid', 'rating', 'comment', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'orderId', 'shopId', 'studentUid', 'rating', 'comment', 'createdAt'
+        ])
+        && request.resource.data.orderId == orderId
+        && request.resource.data.studentUid == request.auth.uid
+        && exists(/databases/$(database)/documents/orders/$(orderId))
+        && reviewedOrder().studentUid == request.auth.uid
+        && reviewedOrder().status == 'Collected'
+        && request.resource.data.shopId == reviewedOrder().vendorId
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 300
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isAdmin();
+    }
+
+
+    // — Feature: Easy Ordering (OKU) · owner 2411065 —
+    match /users/{uid}/settings/accessibility {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['largeText', 'highContrast', 'updatedAt'])
+        && request.resource.data.largeText is bool
+        && request.resource.data.highContrast is bool;
+    }
     // Feature: Favourites · owner 2415805
     // Personal data: only the signed-in student who owns a favourite can read,
     // create or delete it. No updates, so studentUid/shopId/type can never change.
@@ -316,5 +357,52 @@ service cloud.firestore {
       allow delete: if isStudent()
         && resource.data.studentUid == request.auth.uid;
     }
+
+    // Feature: Order Chat · owner 2414357
+    // orders/{orderId}/messages/{messageId}
+    function chatOrderExists(orderId) {
+      return exists(/databases/$(database)/documents/orders/$(orderId));
+    }
+
+    function chatOrder(orderId) {
+      return get(/databases/$(database)/documents/orders/$(orderId)).data;
+    }
+
+    function isChatStudent(orderId) {
+      return signedIn() && chatOrder(orderId).studentUid == request.auth.uid;
+    }
+
+    function isChatVendor(orderId) {
+      return ownsShop(chatOrder(orderId).vendorId);
+    }
+
+    match /orders/{orderId}/messages/{messageId} {
+      allow read: if signedIn()
+        && chatOrderExists(orderId)
+        && (isChatStudent(orderId) || isChatVendor(orderId));
+
+      allow create: if signedIn()
+        && chatOrderExists(orderId)
+        && request.resource.data.keys().hasOnly([
+          'shopId', 'senderUid', 'senderRole', 'message', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'shopId', 'senderUid', 'senderRole', 'message', 'createdAt'
+        ])
+        && request.resource.data.senderUid == request.auth.uid
+        && request.resource.data.shopId == chatOrder(orderId).vendorId
+        && request.resource.data.message is string
+        && request.resource.data.message.trim().size() > 0
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.createdAt == request.time
+        && chatOrder(orderId).status != 'Collected'
+        && (
+          (request.resource.data.senderRole == 'student' && isChatStudent(orderId))
+          || (request.resource.data.senderRole == 'vendor' && isChatVendor(orderId))
+        );
+
+      allow update, delete: if false;
+    }
+    // End Feature: Order Chat · owner 2414357
   }
 }
