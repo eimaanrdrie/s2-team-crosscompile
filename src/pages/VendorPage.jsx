@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router'
 import { useVendor } from '../hooks/useVendor.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
-import ShopReviews from '../features/ratings/ShopReviews.jsx' 
+import ShopReviews from '../features/ratings/ShopReviews.jsx'
 
 function VendorPage() {
   const { id } = useParams()

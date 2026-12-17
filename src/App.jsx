@@ -16,6 +16,7 @@ import DashboardPage from "./pages/DashboardPage.jsx";
 import SeedPage from "./pages/SeedPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import FavouritesPage from "./features/favourites/FavouritesPage.jsx";
+import SurplusPage from "./features/surplus/SurplusPage.jsx";
 import AccessibilityPage from "./features/oku/AccessibilityPage";
 import AccessibilityLoader from "./features/oku/AccessibilityLoader";
 import "./features/oku/accessibility.css";
@@ -37,6 +38,7 @@ function App() {
                 <Route element={<ProtectedRoute />}>
                   <Route path="cart" element={<CartPage />} />
                   <Route path="orders" element={<OrdersPage />} />
+                  <Route path="surplus" element={<SurplusPage />} />
                   <Route path="orders/:orderId/chat" element={<OrderChatPage />} />
                   <Route path="settings" element={<AccessibilityPage />} />
                 </Route>

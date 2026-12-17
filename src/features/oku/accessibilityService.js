@@ -8,7 +8,7 @@ import { db } from "../../firebase"; // Dah confirm path ni betul berdasarkan ga
 export const getAccessibilitySettings = async (uid) => {
   const docRef = doc(db, "users", uid, "settings", "accessibility");
   const docSnap = await getDoc(docRef);
-  
+
   if (docSnap.exists()) {
     return docSnap.data();
   } else {

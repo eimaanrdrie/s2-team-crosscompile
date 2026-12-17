@@ -1,0 +1,10 @@
+/* Feature: Surplus Food Share; Owner: 2413081 */
+.surplus-panel { margin-top: 1rem; overflow-wrap: anywhere; }
+.surplus-panel h4 { margin: .8rem 0 .4rem; }
+.surplus-form label, .surplus-panel .form label { display: grid; gap: .3rem; }
+.surplus-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.surplus-actions .btn { flex: 1 1 110px; width: auto; margin: 0; }
+.surplus-request { border-top: 1px solid #d6dce0; padding: .6rem 0; }
+.surplus-price { color: var(--green); font-size: 1.25rem; margin-left: .5rem; }
+.surplus-filter { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; margin: 1rem 0; }
+.surplus-filter select { font: inherit; padding: .55rem; border: 1px solid #c5cbd3; border-radius: 8px; }
