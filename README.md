@@ -15,17 +15,17 @@ Live: https://s2-team-crosscompile.web.app
 | 2412663 | Team Member | FAIZ CAFE | Ratings and Reviews | feature-ratings | src/features/ratings/ |
 | 2414357 | Team Member | Firas Maju Corner | Order Chat | feature-order-chat | src/features/order-chat/ |
 
-<!-- Add one row for every remaining group member: matric, role, shop, feature, branch and folder. -->
+
 
 ## Features
 
-| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Offline strategy |
+| Feature | Problem it solves (who it helps) | Screen / route | Firestore data | Planned offline strategy (v1.1) |
 |---|---|---|---|---|
 | Surplus Food Share | Reduces campus food waste by allowing vendors to offer surplus food at discounted prices and students to access affordable meals. | /surplus | surplusOffers collection with shopId, itemName, originalPrice, discountedPrice, quantity, and pickupDeadline | Cache previously loaded surplus food listings, display an offline notice, and require connectivity for reservations and updates. |
 | Favourites | Allows for faster access to a user's preferred vendors and items they particularly like on the menu, prioritising them for the user's own convenience. | /favourites | favourites collection with vendorName, vendorId, shopId, itemName, originalPrice, quantity | Cache previously saved vendors and items as favourites. Require an internet connection to add or remove favourites. |
 | Easy Ordering (OKU) | Helps students with visual impairments or mobility issues by providing large text, high contrast, and a one-tap reorder button, making the app accessible for everyone. | /settings (for toggles), /orders (for one-tap reorder), and updated Menu UI | users/{uid}/settings/accessibility document storing largeText (boolean) and highContrast (boolean) preferences | Cache accessibility settings in localStorage and previously loaded orders. Allow users to add previous order items to their local cart while offline, but require an internet connection for order submission. |
 | Ratings and Reviews | Lets students give a 1–5 star rating and a short review after collecting an order, so other students can choose shops with confidence and vendors get feedback to improve. | /orders (rate button on collected orders) and /vendor/:id (average rating and reviews) | reviews collection (document ID = orderId, so one review per order) with orderId, shopId, studentUid, rating, comment and createdAt | Cache previously loaded reviews and ratings so they still show offline, display an offline notice, and require an internet connection to submit a review. |
-| Order Chat | Allows students and vendors to communicate about a specific order, making it easier to clarify order changes, collection times and order status. | /orders/:orderId/chat (proposed) | orders/{orderId}/messages subcollection | Cache previously loaded messages and keep unsent messages pending locally. Send pending messages when the internet connection returns. |
+| Order Chat | Allows students and vendors to communicate about a specific order, making it easier to clarify order changes, collection times and order status. | /orders/:orderId/chat | orders/{orderId}/messages subcollection | Cache previously loaded messages and keep unsent messages pending locally. Send pending messages when the internet connection returns. |
 
 ## Run it
 
@@ -39,9 +39,9 @@ Live: https://s2-team-crosscompile.web.app
 
 | Role | Email |
 |---|---|
-| Admin | TBD |
-| Vendor | TBD |
-| Student | TBD |
+| Admin | admin@test.com |
+| Vendor | vendor@test.com |
+| Student | student@test.com |
 
 ## Tech
 
@@ -65,8 +65,8 @@ Shared infrastructure includes:
 
 ## Releases
 
-- v1.0 (13 Dec): every shop + every feature (screen, data, rule).
-- v1.1 (27 Dec): installable, every feature works offline.
+- v1.0: every shop + every feature (screen, data, rule). Deadline: 13 Dec 2026. Production deployment: 21 Dec 2026.
+- v1.1 (due 27 Dec 2026): installable PWA with offline functionality for every feature. Pending implementation.
 
 ## AI use
 
