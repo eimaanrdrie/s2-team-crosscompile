@@ -25,6 +25,16 @@
 - **What I kept, changed or rejected, and why:** I retained the existing application architecture, authentication, vendor dashboard and visual design. I used the AI-generated implementation with a pending reservation workflow that reduces available stock upon vendor confirmation. Offline functionality was deferred to v1.1.
 - **How I verified the result:** I installed the implementation locally, completed the production build and manually tested offer creation, student reservations, vendor confirmation, stock reduction, rejection and cross-shop functionality using the shared Firebase project. I also performed allowed and denied Rules Playground tests. The vendor ownership simulation initially returned an execution error, while the student ownership, unauthenticated access and cross-shop denial tests produced the expected results.
 
+
+### v1.0 - Final Integration and Deployment (21 December 2026)
+
+- **Tool(s):** ChatGPT.
+- **What I asked for:** I requested assistance in reviewing the integrated group repository, preparing deployment commands, comparing local and published Firestore security rules, and preparing a manual acceptance testing checklist.
+- **What I kept, changed or rejected, and why:** I retained the existing five feature implementations and shared application architecture. I chose manual testing instead of introducing Firebase Emulator or additional dependencies. I deferred optional security enhancements and PWA implementation to avoid unnecessary changes to the integrated v1.0 application.
+- **One thing the AI got wrong and how I fixed it:** The initial recommendation introduced additional security hardening and emulator testing before deployment. I clarified that the immediate objective was to complete the existing v1.0 requirements using the shared Firebase project. I retained the existing integrated rules and used Firebase CLI validation and manual testing instead.
+- **Verification:** Dependency installation reported zero vulnerabilities. Lint completed with zero warnings and zero errors across 65 files. The production build succeeded. Firestore rules compiled successfully during a dry run. Firebase Hosting and Firestore rules were deployed successfully from commit de09c20.
+- **Deployment URL:** https://s2-team-crosscompile.web.app
+
 ## 2414357 — Team Member
 
 ### Group Project Setup (4 December 2026)
@@ -75,6 +85,21 @@
 
 - **One thing the AI got wrong and how I fixed it:** The AI initially merged both my shop and the leader's shop into one giant code block when I just wanted mine formatted. I fixed it by clarifying my prompt to ask for only my shop's JSON format.
 
+### 2411065 — Week 10 / v1.0
+
+- **Tool(s):** DeepSeek / ChatGPT
+- **What I asked for:** I asked AI to help me build the Easy Ordering (OKU) feature including the Accessibility Settings page, AccessibilityProvider/Loader to apply settings on sign-in, ReorderButton logic that checks current menu availability using order.vendorId, Firestore security rules for settings/accessibility, and CSS for high contrast.
+- **What I kept, changed or rejected, and why:** I kept the React components and CSS styles, but I changed the addToCart logic to match our CartProvider which only accepts 1 parameter (using a loop for quantity). I rejected hard-coding shop IDs and used order.vendorId to fetch current menu. I also fixed a missing closing brace in firestore.rules.
+- **One thing the AI got wrong and how I fixed it:** The AI initially wrote addToCart(menuItem, item.qty) with 2 parameters, but after checking CartProvider.jsx I noticed it only accepts 1 parameter, so I fixed it using a for-loop to add the correct quantity.
+
+#### PR #10 review fixes (15 December 2026)
+
+- **Tool(s):** ChatGPT
+- **What I asked for:** I asked ChatGPT to interpret the reviewer feedback, inspect my OrdersPage.jsx code and guide me through fixing the reorder functionality and recovering my missing AI usage entry.
+- **What I kept, changed or rejected, and why:** I used item.itemId to match current menu items, included vendorId and vendorName when adding items to the cart, and added navigation to /cart after a successful reorder. I retained the quantity loop, current menu prices and availability checks. I kept the existing shared CartProvider unchanged.
+- **Verification:** I tested the reorder flow, including quantities, current prices, cart navigation, checkout, orders from two shops and unavailable items, and reported that all nine checklist items passed. Firestore rule verification and the final production build remain pending.
+- **Documentation correction:** I recovered my original Week 10 entry from commit 86bdeba, preserved the other members' existing entries and excluded the Ratings and Reviews Week 10 entry, which belongs to PR #11.
+
 ## 2412663 — Team Member
 
 ### Week 9 — Group Project Setup (4 December 2026)
@@ -108,18 +133,3 @@
 - **What I kept, changed or rejected, and why:** Edited the suggested file structure so that my feature doesn't use too many files.
 
 - **One thing the AI got wrong and how I fixed it:** My AI request was a simple, straightforward one. Meaning there was really nothing for it to get wrong as I simply followed and made changes to my README.md file based on its comments.
-
-### 2411065 — Week 10 / v1.0
-
-- **Tool(s):** DeepSeek / ChatGPT
-- **What I asked for:** I asked AI to help me build the Easy Ordering (OKU) feature including the Accessibility Settings page, AccessibilityProvider/Loader to apply settings on sign-in, ReorderButton logic that checks current menu availability using order.vendorId, Firestore security rules for settings/accessibility, and CSS for high contrast.
-- **What I kept, changed or rejected, and why:** I kept the React components and CSS styles, but I changed the addToCart logic to match our CartProvider which only accepts 1 parameter (using a loop for quantity). I rejected hard-coding shop IDs and used order.vendorId to fetch current menu. I also fixed a missing closing brace in firestore.rules.
-- **One thing the AI got wrong and how I fixed it:** The AI initially wrote addToCart(menuItem, item.qty) with 2 parameters, but after checking CartProvider.jsx I noticed it only accepts 1 parameter, so I fixed it using a for-loop to add the correct quantity.
-
-#### PR #10 review fixes (15 December 2026)
-
-- **Tool(s):** ChatGPT
-- **What I asked for:** I asked ChatGPT to interpret the reviewer feedback, inspect my OrdersPage.jsx code and guide me through fixing the reorder functionality and recovering my missing AI usage entry.
-- **What I kept, changed or rejected, and why:** I used item.itemId to match current menu items, included vendorId and vendorName when adding items to the cart, and added navigation to /cart after a successful reorder. I retained the quantity loop, current menu prices and availability checks. I kept the existing shared CartProvider unchanged.
-- **Verification:** I tested the reorder flow, including quantities, current prices, cart navigation, checkout, orders from two shops and unavailable items, and reported that all nine checklist items passed. Firestore rule verification and the final production build remain pending.
-- **Documentation correction:** I recovered my original Week 10 entry from commit 86bdeba, preserved the other members' existing entries and excluded the Ratings and Reviews Week 10 entry, which belongs to PR #11.
